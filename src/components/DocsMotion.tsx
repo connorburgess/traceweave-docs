@@ -47,6 +47,10 @@ export function DocsMotion() {
         if (!text) return;
         try {
           await navigator.clipboard.writeText(text);
+          const w = window as Window & {
+            gtag?: (cmd: string, name: string, params?: Record<string, string>) => void;
+          };
+          w.gtag?.("event", "copy_command", { page_path: window.location.pathname });
           btn.textContent = "Copied";
           btn.dataset.copied = "true";
           wrap.dataset.copied = "true";
