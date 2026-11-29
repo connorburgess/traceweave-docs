@@ -7,6 +7,12 @@ status: Draft 0.1.0-draft.1 · Active research roadmap v2 (updated 2026-11-28)
 
 Traceweave tracks progress through verifiable **gates** rather than dates or milestone narratives ([ROADMAP.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/ROADMAP.md)). No release dates and no detection accuracy promises are made.
 
+## Status at a glance
+
+- **Available:** [Traceweave Shelf](https://shelf.traceweave.org) publishes browser fingerprinting, catalogue comparison, report replay and a testing page. The [Shelf guide](/docs/embedding-and-shelf) describes later released registration and verification UI; historical gate acceptance covers only its cited snapshots and scope.
+- **Held:** M3 acquisition, pilot and evaluation execution remain on HOLD under the [work queue](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/work-queue.md). WEB.6 remains open, with execution separately held. Release approval remains outstanding.
+- **Deferred:** Source-code embedding is omitted from the next release. Binary and structural/keyed tracks remain deferred. See the detailed gate tables and [source-code embedding decision](#source-code-embedding-decision-2026-11-26) below.
+
 ## How progress is counted
 
 Every gate has a type, a verifiable criterion, an owner (**S** = spec repo, **I** = implementation repo), and a status:
@@ -26,7 +32,28 @@ Counts from [ROADMAP.md](https://github.com/connorburgess/traceweave-spec/blob/r
 | **Core M0–M5** | 47 | **34** (`M0.1`–`M0.4`, `M1.1`–`M1.6`, `M2.1`–`M2.11`, `M2E.0`, `M3.0`, `M4.1`–`M4.6`, `M5.1`–`M5.5`) | 0 | **13** |
 | **Later profiles, EXT and RC** | 55 | **31** (`TS.1`–`TS.3`, `PY.1`–`PY.3`, `IMGF.1`–`IMGF.4`, `IMG.0`–`IMG.5`, `TXT.1`–`TXT.3`, `TXT.7`, `RES.1`, `C2PA.3`, `SK.1`–`SK.3`, `WEB.0`–`WEB.5`) | **2** (`TXT.4`, `TXT.8`) | **22** |
 
-The synthetic carrier records (`SYN.1`–`SYN.5`) are research records and are not counted in the 47 core gates. All **M1 (`M1.1`–`M1.6`)**, **M2 (`M2.1`–`M2.11`)**, and **M4 (`M4.1`–`M4.6`, 6/6)** core gates are now **met** (`M1.4` with the A16 caveat on test-only exclusion positives; `M4.4` met at `connorburgess/traceweave` `main` @ `5b9a881`, pinned to published spec `9cf78ee` with `356/356` vendored files verified and non-author reviewed, following normative promotion of [spec/registration-record.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/registration-record.md), [spec/trust-policy.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/trust-policy.md), [docs/decisions/timestamp-adapter-decision.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/docs/decisions/timestamp-adapter-decision.md), [test-vectors/registration/](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/test-vectors/registration/README.md), and [test-vectors/intoto-adapter/](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/test-vectors/intoto-adapter/README.md)). Among the later tracks, Python **`PY.1`–`PY.3`** ([profiles/python.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/profiles/python.md), [test-vectors/extraction-python/](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/test-vectors/extraction-python/README.md)), TypeScript (`ts-tokens`, `TS.1`–`TS.3`), plain text (`text-plain`, `TXT.1`–`TXT.3`, `TXT.7`), `C2PA.3`, `RES.1` (public registration/resolvers strictly optional), `SK.1`/`SK.2` (`c3c17a8`), and **`WEB.0`–`WEB.2`** (pure-Rust WebAssembly engine `crates/tw-wasm`, 0 imports, 0 network calls, byte-identical to CLI at `51f29d7`) are **met**; `TXT.4` (`e-txt-1`) and `TXT.8` (Unicode text carriers) closed as `negative-result`; `C2PA.1` (`org.traceweave.registration-link`, `f7`) remains a reviewed proposal awaiting owner decision; `IMG.5` is met through the reviewed draft schema-change route only ([media-c2pa-av-review.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/reviews/media-c2pa-av-review.md)); [Lane 15](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/15-audio-video-scoping.md) scopes audio/video provenance and fingerprinting (`AUD.1–3`, `VID.1–3` proposed, uncounted); `SK.3` is met for design only, as scoped below; `WEB.3` has bounded catalogue/body/replay acceptance and [`WEB.4` bounded testing-page acceptance](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/reviews/web4-bounded-gate-closure-c0c34cc.md); `WEB.6` and `SK.4`–`SK.5` remain planned/open.
+The synthetic carrier records (`SYN.1`–`SYN.5`) are research records and are not counted in the 47 core gates.
+
+### Core evidence
+
+All **M1 (`M1.1`–`M1.6`)**, **M2 (`M2.1`–`M2.11`)**, and **M4 (`M4.1`–`M4.6`, 6/6)** core gates are now **met**.
+
+- `M1.4` retains the A16 caveat on test-only exclusion positives.
+- `M4.4` met at `connorburgess/traceweave` `main` @ `5b9a881`, pinned to published spec `9cf78ee` with `356/356` vendored files verified and non-author reviewed, following normative promotion of [spec/registration-record.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/registration-record.md), [spec/trust-policy.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/trust-policy.md), [docs/decisions/timestamp-adapter-decision.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/docs/decisions/timestamp-adapter-decision.md), [test-vectors/registration/](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/test-vectors/registration/README.md), and [test-vectors/intoto-adapter/](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/test-vectors/intoto-adapter/README.md).
+
+### Later-track evidence
+
+- Python **`PY.1`–`PY.3`** ([profiles/python.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/profiles/python.md), [test-vectors/extraction-python/](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/test-vectors/extraction-python/README.md)), TypeScript (`ts-tokens`, `TS.1`–`TS.3`), plain text (`text-plain`, `TXT.1`–`TXT.3`, `TXT.7`) are **met**.
+- `C2PA.3` is **met**.
+- `RES.1` (public registration/resolvers strictly optional) and `SK.1`/`SK.2` (`c3c17a8`) are **met**.
+- **`WEB.0`–`WEB.2`** (pure-Rust WebAssembly engine `crates/tw-wasm`, 0 imports, 0 network calls, byte-identical to CLI at `51f29d7`) are **met**.
+- `TXT.4` (`e-txt-1`) and `TXT.8` (Unicode text carriers) closed as `negative-result`.
+- `C2PA.1` (`org.traceweave.registration-link`, `f7`) remains a reviewed proposal awaiting owner decision.
+- `IMG.5` is met through the reviewed draft schema-change route only ([media-c2pa-av-review.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/reviews/media-c2pa-av-review.md)).
+- [Lane 15](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/15-audio-video-scoping.md) scopes audio/video provenance and fingerprinting (`AUD.1–3`, `VID.1–3` proposed, uncounted).
+- `SK.3` is met for design only, as scoped below.
+- `WEB.3` has bounded catalogue/body/replay acceptance and [`WEB.4` bounded testing-page acceptance](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/reviews/web4-bounded-gate-closure-c0c34cc.md).
+- `WEB.6` and `SK.4`–`SK.5` remain planned/open.
 
 ## Core milestones (M0–M5)
 
