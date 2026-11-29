@@ -31,7 +31,7 @@ SPEC_CHECKOUT_DIR=/path/to/traceweave-spec npm run check:content
 ## Architecture
 
 - Static Next.js App Router site with TypeScript and build-time Markdown rendering.
-- The root layout configures Vercel Analytics (`@vercel/analytics/next`) and Speed Insights (`@vercel/speed-insights/next`). This describes source configuration, not verified runtime network, cookie or privacy behavior.
+- The root layout configures Vercel Analytics (`@vercel/analytics/next`) and Speed Insights (`@vercel/speed-insights/next`). When `process.env.NODE_ENV === "production"`, the layout also configures Google Analytics, Microsoft Clarity and the Cloudflare Web Analytics beacon. This describes source configuration, not verified runtime network, cookie or privacy behavior.
 - Fonts are self-hosted; documentation pages are generated as static files.
 - Client-side search over a build-time static index.
 - Light and dark themes (light default, with a two-state toggle saved in `localStorage`).
