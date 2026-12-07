@@ -181,7 +181,8 @@ export default function HomePage() {
                   Traceweave Shelf
                 </a>{" "}
                 fingerprints, compares and replays reports in your browser using
-                a WebAssembly build of the engine (
+                a WebAssembly build of the engine, and can register files as
+                signed records and check registration records (
                 <Link href="/docs/embedding-and-shelf">Shelf guide</Link>).
               </li>
             </ul>
