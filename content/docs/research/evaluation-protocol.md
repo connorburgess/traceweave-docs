@@ -1,13 +1,13 @@
 ---
-title: "Evaluation protocol: Go and Rust fingerprint baseline (m3-eval-draft-10)"
+title: "Evaluation protocol: Go and Rust fingerprint baseline"
 description: Frozen-before-data design for measuring Traceweave's Go and Rust token-fingerprint baseline on 48 public repositories.
 section: Research & experiments
-status: Frozen (m3-eval-draft-10); evaluation run in progress, no held-out result yet
+status: Frozen before data; no held-out result yet
 ---
 
-Protocol `m3-eval-draft-10` ([research/drafts/evaluation-protocol.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/drafts/evaluation-protocol.md)) specifies how roadmap gates `M3.0`–`M3.6` will measure the first two code profiles — Go (`go-tokens`) and Rust (`rust2024-tokens`) — on 48 public repositories without tuning on held-out data.
+Protocol `m3-eval-draft-10` ([research/drafts/evaluation-protocol.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/drafts/evaluation-protocol.md)) specifies how the first two code profiles will be measured — Go (`go-tokens`) and Rust (`rust2024-tokens`) — on 48 public repositories without tuning on held-out data.
 
-**Status:** the M3 evaluation has not been run yet. No corpus has been acquired, the protocol digest is still all zeros (not frozen yet), and the evaluation harness (`i3-eval` commit `07621b8`, 216 checks on stamped binaries at `af3af2b`) has completed its final-pass review ([research/reviews/evaluation-harness-review.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/reviews/evaluation-harness-review.md)), clearing acquisition and the pilot once its go/no-go checklist holds (steady free disk, named operator/labellers/machine, and RUNBOOK fixes; before freeze: `counts.py` positive-case digest check and clean rerun of S19/N4c/N4d). Every parameter in [spec/extraction.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/extraction.md) and [spec/catalogue-report.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/catalogue-report.md) remains experimental.
+**Status:** the protocol is frozen as `m3-eval-draft-10`, and the evaluation run is in progress. No held-out result exists yet ([ROADMAP.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/ROADMAP.md)). Every parameter in [spec/extraction.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/extraction.md) and [spec/catalogue-report.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/catalogue-report.md) remains experimental.
 
 ## M3.0 false-alarm budget (met, 2026-11-23)
 

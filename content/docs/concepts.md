@@ -9,12 +9,12 @@ Traceweave is an open specification for recognising your own work when it turns 
 It works on source code and plain-text writing, with one shared evidence format underneath and a profile for each kind of work. By default everything runs on your own machine: your content and your fingerprints stay with you, and nothing has to be uploaded or published.
 
 > [!NOTE]
-> Traceweave is experimental: a draft, not a standard or production software, and no detection or false-alarm rate has been measured yet. A match is not a verdict on ownership, authorship, copying or permission. Progress is tracked on the [roadmap](/docs/roadmap).
+> Traceweave is experimental: a draft, not a standard or production software, and no detection or false-alarm rate has been measured yet. A match is not a verdict on ownership, authorship, copying or permission. What is planned is on the [roadmap](/docs/roadmap).
 
 Beneath that shared model, Traceweave separates three distinct questions ([README.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/README.md)):
 
 1. **Exact identity:** Which exact byte sequence does a record describe?
-2. **Observed similarity or mark recovery:** Does another artifact contain similar token runs, similar image hashes, or bits matching a previously embedded mark?
+2. **Observed similarity:** Does another file contain runs of tokens that match your work?
 3. **Verification and review:** What cryptographic signatures, signer trust policies, timestamps, or historical origin records support a review?
 
 Keeping these questions separate is the central rule of [spec/core.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/core.md). A valid signature authenticates bytes under a key; it does not establish how two works relate or who authored them.
@@ -23,11 +23,11 @@ Keeping these questions separate is the central rule of [spec/core.md](https://g
 
 Traceweave treats extracted fingerprints, embedded marks, and provenance records as three separate mechanisms ([docs/use-cases.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/docs/use-cases.md)):
 
-| Mechanism | Modifies original content? | What it produces | Current status in draft |
+| Mechanism | Modifies original content? | What it produces | Status today |
 | --- | --- | --- | --- |
-| **Extracted fingerprint** | No | Profile-defined features (such as winnowed token k-gram hashes with byte spans, or perceptual image hashes) stored in a private catalogue | Works end to end for Go, Rust, TypeScript and JavaScript, Python, and plain text, with independent Rust and Go implementations agreeing; image fingerprints tested on synthetic images only ([roadmap](/docs/roadmap)) |
-| **Embedded mark** | Yes (before distribution) | Deliberately inserted state or payload recovered later from a candidate artifact | Research only. No code or prose method chosen: marks in synthetic source code and Unicode marks in prose did not survive cheap normalization, and a synthetic image study found marks can be copied onto other images without the key, so they serve at most as a finding aid ([roadmap](/docs/roadmap)) |
-| **Provenance record** | No (separate envelope or metadata) | Salted commitment to exact catalogue bytes, optional in-toto/DSSE signature, registration record with timestamp bounds, and separate trust/time checks | Specified ([spec/registration-record.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/registration-record.md)) and implemented offline-first in Rust and Go, with both implementations agreeing on the published test vectors ([roadmap](/docs/roadmap)) |
+| **Extracted fingerprint** | No | Winnowed token k-gram hashes with byte spans, stored in a private catalogue | Works end to end for Go, Rust, TypeScript and JavaScript, Python, and plain text, with two independent implementations (Go and Rust, not yet public) agreeing on the published test vectors; try it in [Traceweave Shelf](https://shelf.traceweave.org) |
+| **Embedded mark** | Yes (before distribution) | Deliberately inserted state or payload recovered later from a candidate artifact | Not used. Marks tested in source code and Unicode marks in prose did not survive cheap normalization, and image watermarks could be copied onto other images without the key ([Research & experiments](/docs/research)) |
+| **Provenance record** | No (separate envelope or metadata) | Salted commitment to exact catalogue bytes, optional in-toto/DSSE signature, registration record with optional time evidence, and separate trust/time checks | Specified ([spec/registration-record.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/registration-record.md)) and implemented offline-first in both implementations; register and verify records in [Traceweave Shelf](https://shelf.traceweave.org) |
 
 An embedded mark and an extracted fingerprint are never interchangeable, and their outputs are never multiplied together as if they were independent statistical evidence ([research/lanes/08-evidence-review.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/08-evidence-review.md)).
 
@@ -72,15 +72,15 @@ Comparison reports record matching observations only; fields for ownership, sign
 
 - **Exact-byte commitments** (`sha256-salted-catalogue-v1`) bind a public record to private catalogue bytes using a 32-byte random nonce without disclosing the catalogue until opened ([spec/core.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/core.md)).
 - **Attestations** use a restricted in-toto Statement v1 / DSSE envelope adapter to authenticate exact payload bytes; signature validity, signer trust, subject digest, and timestamp verification are reported independently ([spec/attestations.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/attestations.md)).
-- **Origin review packets** (specified and implemented in both implementations; see the [roadmap](/docs/roadmap)) live in a separate record referencing a report's `bodySha256` and a region key `(reference id, candidate id, mode, first seed p, first seed q)`.
-- **Shelf cards & `tw1-` references**: [Traceweave Shelf](https://shelf.traceweave.org), a browser prototype, registers files as signed records, checks a supplied registration record's signature and local key trust, and exports cards and text references to display a record on static sites, Markdown, CMSes, frameworks, and print. A card displays a claim; it is not a verification — see [Embedding & Shelf compatibility checklist](/docs/embedding-and-shelf).
+- **Origin review packets** live in a separate record referencing a report's `bodySha256` and a region key `(reference id, candidate id, mode, first seed p, first seed q)`.
+- **Shelf cards & `tw1-` references**: [Traceweave Shelf](https://shelf.traceweave.org), a browser tool, registers files as signed records, checks a supplied registration record's signature and local key trust, and exports cards and text references to display a record on static sites, Markdown, CMSes, frameworks, and print. A card displays a claim; it is not a verification — see [Embedding & Shelf compatibility checklist](/docs/embedding-and-shelf).
 
 ## Glossary
 
 | Term | Definition |
 | --- | --- |
 | **Artifact** | An exact byte sequence identified by its SHA-256 digest and byte length ([spec/core.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/core.md)). |
-| **Channel** | A profile-declared token view over an artifact. Go, Rust, and TypeScript declare `["exact", "normalized"]`; plain text declares `["exact", "folded", "skeleton"]` ([spec/catalogue-report.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/catalogue-report.md)). |
+| **Channel** | A profile-declared token view over an artifact. Go, Rust, TypeScript and Python declare `["exact", "normalized"]`; plain text declares `["exact", "folded", "skeleton"]` ([spec/catalogue-report.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/catalogue-report.md)). |
 | **Profile** | A versioned extraction specification (`id`, `version`, `configSha256`) that fixes exact lexing, character tables, channels, and error rules ([spec/extraction.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/extraction.md)). |
 | **k-gram** | A contiguous sequence of `k` tokens in one channel stream, hashed with length-prefixed framing via SHA-256 truncated to its first 8 bytes as an unsigned 64-bit big-endian integer ([spec/extraction.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/extraction.md)). |
 | **Winnowing** | Local fingerprint selection over sliding windows of `w` consecutive k-gram hashes, choosing the minimum hash and taking the rightmost position on ties ([spec/extraction.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/extraction.md)). |
