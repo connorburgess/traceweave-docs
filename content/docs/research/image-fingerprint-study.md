@@ -1,8 +1,8 @@
 ---
-title: "Experiment: Image fingerprint run (e-img-f-2)"
-description: Measured 200-image synthetic contract-and-record conformance run for PDQ and ISCC Image-Code v0, closing gates IMGF.2, IMGF.3, and IMGF.4.
+title: "Experiment: Image fingerprint study"
+description: Measured 200-image synthetic contract-and-record conformance run for PDQ and ISCC Image-Code v0 (research only).
 section: Research & experiments
-status: Measured contract check (gates IMGF.2–IMGF.4 met; synthetic images only, no natural-image rate claimed)
+status: Research record (synthetic images only; no natural-image rate claimed)
 ---
 
 Run `e-img-f-2` exercises Traceweave's draft still-image fingerprint contract (PDQ and ISCC Image-Code v0 side by side) across 200 procedurally generated synthetic images and 12 deterministic edits ([RESULTS.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/experiments/image-fingerprint/results/e-img-f-2/RESULTS.md)). Scope: this is a contract-and-record check with fixed experimental thresholds (`T_pdq = 31`, `T_iscc = 7`) and no pass line; it does not measure false-match rates or performance on real photographs.

@@ -1,8 +1,8 @@
 ---
-title: "Experiment: Image embedded-mark study and licence audit (e-img-m-2)"
-description: Pre-download licence audit, frozen expected-payload protocol e-img-m-2, and measured synthetic results for TrustMark-Q, PixelSeal, and dwtDct closing gates IMG.0–IMG.4.
+title: "Experiment: Image watermark study and licence audit"
+description: Pre-download licence audit, frozen expected-payload protocol e-img-m-2, and measured synthetic results for TrustMark-Q, PixelSeal, and dwtDct (research only).
 section: Research & experiments
-status: Measured on synthetic images (gates IMG.0–IMG.4 met; IMG.5 open; no natural-image rate claimed)
+status: Research record (synthetic images only; no natural-image rate claimed)
 ---
 
 Study `e-img-m-2` evaluates post-hoc still-image watermarks (TrustMark-Q, PixelSeal, and `dwtDct` as a negative control) under an expected-payload protocol after a pre-download licence and digest audit ([research/drafts/image-mark-protocol.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/drafts/image-mark-protocol.md), [research/lanes/12-image-mark-licences.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/12-image-mark-licences.md), [RESULTS.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/experiments/image-mark/results/e-img-m-2/RESULTS.md)).

@@ -2,7 +2,7 @@
 title: Evidence and provenance
 description: What a Traceweave comparison report is, private catalogue commitments, signing interoperability status, and C2PA 2.5 mapping status.
 section: Specification
-status: Experimental draft (M4.1–M4.6 and C2PA.3 met; C2PA.1–C2PA.2 open)
+status: Experimental draft
 ---
 
 Traceweave treats similarity evidence and cryptographic authentication as separate layers ([spec/core.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/core.md), [spec/attestations.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/attestations.md)). A comparison report records what two catalogues shared under a fixed configuration; cryptographic verification checks who signed a byte sequence and whether an artifact's exact digest matches.

@@ -110,13 +110,13 @@ export const NAV_SECTIONS: NavSection[] = [
         section: "Research & experiments",
       },
       {
-        title: "Image fingerprint run (e-img-f-2)",
+        title: "Image fingerprint study",
         href: "/docs/research/image-fingerprint-study",
         slug: "research/image-fingerprint-study",
         section: "Research & experiments",
       },
       {
-        title: "Image mark study & licence audit (e-img-m-2)",
+        title: "Image watermark study",
         href: "/docs/research/image-mark-study",
         slug: "research/image-mark-study",
         section: "Research & experiments",
@@ -133,7 +133,7 @@ export const NAV_SECTIONS: NavSection[] = [
     title: "Project",
     items: [
       {
-        title: "Roadmap & status",
+        title: "Roadmap",
         href: "/docs/roadmap",
         slug: "roadmap",
         section: "Project",

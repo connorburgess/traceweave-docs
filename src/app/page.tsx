@@ -154,8 +154,9 @@ export default function HomePage() {
                 byte,
                 with a plain outcome: <code>match</code>,{" "}
                 <code>no-match</code>, <code>abstain</code> or{" "}
-                <code>rejected</code>. Independent Go and Rust implementations
-                agree on the published test vectors.
+                <code>rejected</code>. Two independent implementations, in Go
+                and Rust, reproduce the published test vectors byte for byte;
+                they are not yet public.
               </li>
               <li>
                 <strong>Optional signed records:</strong> you can commit to a
@@ -180,9 +181,10 @@ export default function HomePage() {
                 >
                   Traceweave Shelf
                 </a>{" "}
-                fingerprints, compares and replays reports in your browser using
-                a WebAssembly build of the engine, and can register files as
-                signed records and check registration records (
+                lets you register a file as a signed record, verify a
+                registration, fingerprint files, compare them, and replay a
+                report, all in your browser using a WebAssembly build of the
+                engine (
                 <Link href="/docs/embedding-and-shelf">Shelf guide</Link>).
               </li>
             </ul>
@@ -246,8 +248,7 @@ export default function HomePage() {
           </ul>
         </div>
         <p>
-          What is being worked on next, and how progress is checked, is on the{" "}
-          <Link href="/docs/roadmap">roadmap</Link>.
+          What is planned is on the <Link href="/docs/roadmap">roadmap</Link>.
         </p>
       </section>
 
@@ -271,21 +272,20 @@ export default function HomePage() {
           <Link href="/docs/profiles" className="nav-card">
             <span className="nav-card-title">Profiles</span>
             <span className="nav-card-desc">
-              Go, Rust, TypeScript and JavaScript, Python, and plain text, plus
-              image and audio research.
+              Go, Rust, TypeScript and JavaScript, Python, and plain text.
             </span>
           </Link>
           <Link href="/docs/research" className="nav-card">
             <span className="nav-card-title">Research &amp; experiments</span>
             <span className="nav-card-desc">
-              Code and text carriers, image studies, and the evaluation
-              protocol.
+              Evidence reviews and measured experiments, positive and negative
+              results together.
             </span>
           </Link>
           <Link href="/docs/roadmap" className="nav-card">
-            <span className="nav-card-title">Roadmap &amp; status</span>
+            <span className="nav-card-title">Roadmap</span>
             <span className="nav-card-desc">
-              What is being worked on and how progress is checked.
+              What is available today, and a link to the full roadmap.
             </span>
           </Link>
           <Link href="/docs/faq" className="nav-card">

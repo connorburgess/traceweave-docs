@@ -1,8 +1,8 @@
 ---
 title: Synthetic code carriers, fragments, and census
-description: Measured Go and Rust carrier experiments (SYN.1–SYN.5), fragment recovery checks, and the four-repository eligibility census.
+description: Measured Go and Rust carrier experiments, fragment recovery checks, and the four-repository eligibility census.
 section: Research & experiments
-status: Measured research records (negative & inconclusive results; not counted toward M2E gates)
+status: Measured research records (negative and inconclusive results)
 ---
 
 The synthetic code-carrier studies (`SYN.1`–`SYN.5`) tested narrow syntax and naming carriers in Go and Rust against formatters, cheap normalization, fragment relocation, signal transplantation, and a four-repository public-code eligibility census. While the carriers survived `gofmt` and `rustfmt` (**55 of 55** nonzero states per language), cheap normalization reset all **55 of 55** states in both languages, same-context transplants decoded cleanly, and the four-repository census established **zero** safe eligible sites.
