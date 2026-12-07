@@ -1,11 +1,11 @@
 ---
-title: "Lane 07: Fragment recovery and transplant resistance"
+title: "Fragment recovery and transplant resistance"
 description: Primary-evidence review of synchronization codes, window calibration, and watermark stealing, plus audit of an incoming fragment-recovery report.
 section: Research & experiments
 status: Evidence review & report audit (2026-11-22)
 ---
 
-Lane 07 examined how partial fragments, insertion/deletion edits, multiple-window search, and mark transplantation behave across formal coding theory and empirical watermarking studies ([research/lanes/07-evidence-review.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/07-evidence-review.md), [research/lanes/07-report-audit.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/07-report-audit.md)).
+This review examined how partial fragments, insertion/deletion edits, multiple-window search, and mark transplantation behave across formal coding theory and empirical watermarking studies ([research/lanes/07-evidence-review.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/07-evidence-review.md), [research/lanes/07-report-audit.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/07-report-audit.md)).
 
 ## Primary sources reviewed
 
@@ -20,7 +20,7 @@ Lane 07 examined how partial fragments, insertion/deletion edits, multiple-windo
 
 ## Five outputs that must stay separate
 
-Lane 07 established that any future fragment or mark detector must preserve five distinct outputs and never invent evidence from a reference or ECC decoder ([research/lanes/07-evidence-review.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/07-evidence-review.md)):
+This review established that any future fragment or mark detector must preserve five distinct outputs and never invent evidence from a reference or ECC decoder ([research/lanes/07-evidence-review.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/07-evidence-review.md)):
 
 1. **Candidate localization:** original UTF-8 byte spans, with duplicate anchors reported as ambiguous rather than picking the first hit that authenticates.
 2. **Observed raw symbols:** only symbols evidenced by candidate bytes; missing sites stay erasures.
@@ -32,7 +32,7 @@ Lane 07 established that any future fragment or mark detector must preserve five
 
 The audit ([research/lanes/07-report-audit.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/07-report-audit.md)) **rejected** the report's proposed experiment and schema changes (`VERDICT_AUTHENTIC`, `VERDICT_TRANSPLANT`, `lineage_id`, `instance_relation`):
 
-- It reused the commutative-pair carrier already rejected in Lane 06.
+- It reused the commutative-pair carrier already rejected in the [code watermarking review](/docs/research/lane-06-code-carriers).
 - It proposed a Merkle root relation channel with a `≥ 0.80` threshold — internally contradictory because a Merkle root is an exact binary commitment where a 50% fragment always fails.
 - It invented unsupported thresholds (`τ_BER = 0.25`, `τ_rel = 0.80`, `τ_H = 4.5 bits`, `FPR ≤ 10⁻⁴` on 200 clustered synthetic modules).
 - It misstated Reed–Solomon decoding (`RS(32,16)` repairs up to `n − k` erasures or `⌊(n − k)/2⌋` errors, not `(n − k)/2` missing blocks) and overclaimed that formatters erase all lexical marks (contradicted by `SYN.1`).

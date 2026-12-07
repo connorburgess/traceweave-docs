@@ -1,11 +1,11 @@
 ---
-title: "Lane 09: Text and document profile evidence"
+title: "Text and document profile evidence"
 description: Primary-evidence review of prose fingerprinting and embedded text marks — why Traceweave adopted folded-text winnowing and rejected Unicode/lexical watermarks.
 section: Research & experiments
 status: Evidence review & report audit (2026-11-22)
 ---
 
-Lane 09 reviewed prose fingerprinting and embedded text-marking mechanisms across eight primary source families ([research/lanes/09-evidence-review.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/09-evidence-review.md)). It led to the folded-text winnowing profile in [profiles/text.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/profiles/text.md) and found no embedded prose-marking scheme suitable for testing: Unicode homoglyph and zero-width marks are erased by one published deterministic fold, and post-hoc lexical rewriting (AWT) alters the author's wording at ~4 raw bits per 80 words with no licence file.
+This review covered prose fingerprinting and embedded text-marking mechanisms across eight primary source families ([research/lanes/09-evidence-review.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/09-evidence-review.md)). It led to the folded-text winnowing profile in [profiles/text.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/profiles/text.md) and found no embedded prose-marking scheme suitable for testing: Unicode homoglyph and zero-width marks are erased by one published deterministic fold, and post-hoc lexical rewriting (AWT) alters the author's wording at ~4 raw bits per 80 words with no licence file.
 
 ## Primary sources evaluated
 
@@ -24,7 +24,7 @@ Eight primary source families were reviewed on 2026-11-22 ([research/lanes/09-ev
 
 ## Recommendation adopted into `profiles/text.md`
 
-Lane 09 recommended an **extracted-fingerprint text profile** hosted by the existing winnowing contract — CPU-only, zero model downloads, pinned to Unicode 17.0.0 files by SHA-256, mapping every folded and skeleton token back to its original UTF-8 byte span, and documenting paraphrase, translation, and short passages as expected misses.
+The review recommended an **extracted-fingerprint text profile** hosted by the existing winnowing contract — CPU-only, zero model downloads, pinned to Unicode 17.0.0 files by SHA-256, mapping every folded and skeleton token back to its original UTF-8 byte span, and documenting paraphrase, translation, and short passages as expected misses.
 
 That recommendation produced [profiles/text.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/profiles/text.md) (`text-plain` frozen for stage 1 with `k = 8, w = 8`, channels `exact`, `folded`, `skeleton`; `text-markdown` draft-2).
 

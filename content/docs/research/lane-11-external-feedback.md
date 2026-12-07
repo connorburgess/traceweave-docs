@@ -1,11 +1,11 @@
 ---
-title: "Lane 11: External design feedback audit"
+title: "External design feedback audit"
 description: Claim-by-claim audit of external critiques (Perplexity, Google research tooling, and a third-model critique) against primary sources and the Traceweave repository.
 section: Research & experiments
 status: Report audit (2026-11-23)
 ---
 
-On 2026-11-23, Lane 11 audited two external design critiques of Traceweave (one from Perplexity with 45 listed citations, 23 used; one from Google's research tooling with zero citations) plus a third model's critique of the Google answer ([research/lanes/11-report-audit.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/11-report-audit.md)). Every outside-world claim was checked against immutable primary papers, specifications, and source code commits.
+On 2026-11-23, this audit covered two external design critiques of Traceweave (one from Perplexity with 45 listed citations, 23 used; one from Google's research tooling with zero citations) plus a third model's critique of the Google answer ([research/lanes/11-report-audit.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/11-report-audit.md)). Every outside-world claim was checked against immutable primary papers, specifications, and source code commits.
 
 ## Top-level audit findings
 

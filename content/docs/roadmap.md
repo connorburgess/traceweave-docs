@@ -50,7 +50,7 @@ All **M1 (`M1.1`–`M1.6`)**, **M2 (`M2.1`–`M2.11`)**, and **M4 (`M4.1`–`M4.
 - `TXT.4` (`e-txt-1`) and `TXT.8` (Unicode text carriers) closed as `negative-result`.
 - `C2PA.1` (`org.traceweave.registration-link`, `f7`) remains a reviewed proposal awaiting owner decision.
 - `IMG.5` is met through the reviewed draft schema-change route only ([media-c2pa-av-review.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/reviews/media-c2pa-av-review.md)).
-- [Lane 15](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/15-audio-video-scoping.md) scopes audio/video provenance and fingerprinting (`AUD.1–3`, `VID.1–3` proposed, uncounted).
+- [audio & video scoping note](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/15-audio-video-scoping.md) scopes audio/video provenance and fingerprinting (`AUD.1–3`, `VID.1–3` proposed, uncounted).
 - `SK.3` is met for design only, as scoped below.
 - `WEB.3` has bounded catalogue/body/replay acceptance and [`WEB.4` bounded testing-page acceptance](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/reviews/web4-bounded-gate-closure-c0c34cc.md).
 - `WEB.6` and `SK.4`–`SK.5` remain planned/open.

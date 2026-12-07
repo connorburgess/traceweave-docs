@@ -1,11 +1,11 @@
 ---
-title: "Lane 08: Cross-media carrier architecture"
+title: "Cross-media carrier architecture"
 description: Primary-evidence comparison across code, text, images, and audio — shared evidence container versus medium-specific carriers.
 section: Research & experiments
 status: Evidence review & report audit (2026-11-22)
 ---
 
-Lane 08 investigated whether Traceweave can share a single signal or architecture across code, text, still images, and audio ([research/lanes/08-evidence-review.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/08-evidence-review.md), [research/lanes/08-report-audit.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/08-report-audit.md)).
+This review investigated whether Traceweave can share a single signal or architecture across code, text, still images, and audio ([research/lanes/08-evidence-review.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/08-evidence-review.md), [research/lanes/08-report-audit.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/08-report-audit.md)).
 
 ## Architectural conclusion
 
@@ -26,7 +26,7 @@ All published metrics below are author-reported measurements from the cited pape
 
 ## Proposed shared evidence container
 
-Lane 08 proposed (non-normatively) five field groups that carry across media without collapsing medium-specific meaning ([research/lanes/08-evidence-review.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/08-evidence-review.md)):
+The review proposed (non-normatively) five field groups that carry across media without collapsing medium-specific meaning ([research/lanes/08-evidence-review.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/08-evidence-review.md)):
 
 1. **Artifact & config identity:** examined artifact SHA-256 and role, profile/version, implementation, configuration digest, model/checkpoint digest (if any), and reference availability.
 2. **Region & coordinates:** medium-specific units (UTF-8 byte spans, pixel coordinates at stated width × height and orientation, or audio samples/sample rate) plus ambiguity status.
@@ -38,4 +38,4 @@ Lane 08 proposed (non-normatively) five field groups that carry across media wit
 
 The audit ([research/lanes/08-report-audit.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/08-report-audit.md)) **accepted** the shared-container/medium-specific-carrier split and noted C2PA's soft-binding lookup pattern, but **rejected** the report's proposed 3-modality study (35–45 A100 GPU-hours, generation-time models, CC BY-NC Stable Signature, invented recalls/abstention floors, and an internally contradictory claim that 0/10,000 negatives establishes FPR `≤ 10⁻⁴` or `10⁻⁶`, when rule-of-three bounds 0/10,000 only below `~3×10⁻⁴`). It also rejected merged status enums (`VERIFIED`, `UNWATERMARKED`, `confidence_score`).
 
-**Resulting choice:** if a non-code mark study is authorized, still images with post-hoc TrustMark (and later PixelSeal from Lane 10) come first; audio stays deferred after M3.4 ([research/research-06-08-checkpoint.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/research-06-08-checkpoint.md)).
+**Resulting choice:** if a non-code mark study is authorized, still images with post-hoc TrustMark (and later PixelSeal from the [image profile review](/docs/research/lane-10-image-profile)) come first; audio stays deferred after M3.4 ([research/research-06-08-checkpoint.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/research-06-08-checkpoint.md)).

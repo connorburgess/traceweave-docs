@@ -1,8 +1,8 @@
 ---
-title: "M3 evaluation protocol (m3-eval-draft-10)"
-description: Frozen-before-data design for measuring Traceweave's Go and Rust token-fingerprint baseline on 48 public repositories — harness under final review, not yet run.
+title: "Evaluation protocol: Go and Rust fingerprint baseline (m3-eval-draft-10)"
+description: Frozen-before-data design for measuring Traceweave's Go and Rust token-fingerprint baseline on 48 public repositories.
 section: Research & experiments
-status: Ready to freeze (m3-eval-draft-10; harness under final review, not yet run; corpus not yet acquired)
+status: Frozen (m3-eval-draft-10); evaluation run in progress, no held-out result yet
 ---
 
 Protocol `m3-eval-draft-10` ([research/drafts/evaluation-protocol.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/drafts/evaluation-protocol.md)) specifies how roadmap gates `M3.0`–`M3.6` will measure the first two code profiles — Go (`go-tokens`) and Rust (`rust2024-tokens`) — on 48 public repositories without tuning on held-out data.
