@@ -235,14 +235,15 @@ export function getSearchIndex(): SearchEntry[] {
       title: "Traceweave — Home",
       section: "Overview",
       description:
-        "Traceweave is an open specification for recognising your own work when it turns up somewhere else, and for producing evidence of the match that anyone can re-run and check.",
+        "Check whether your work was reused, and get evidence anyone can verify.",
       headings: [
+        "What you can do today",
         "The goal",
-        "How the token-fingerprint flow works",
+        "How matching works",
         "What you get, and what it does not claim",
         "Grounded in research",
       ],
-      body: "Traceweave is an open specification for recognising your own work when it turns up somewhere else, and for producing evidence of the match that anyone can re-run and check. It works on source code and plain-text writing, with one shared evidence format underneath and a profile for each kind of work. By default everything runs on your own machine: your content and your fingerprints stay with you, and nothing has to be uploaded or published. Traceweave is experimental: a draft, not a standard or production software, and no detection or false-alarm rate has been measured yet. A match is not a verdict on ownership, authorship, copying or permission.",
+      body: "Check whether your work was reused, and get evidence anyone can verify. Traceweave is an open set of rules for doing this, with free tools. It works on source code and plain-text writing. By default everything runs on your own machine, so your work is not uploaded. Open Shelf in your browser, register a work, then compare it with a file you think reused it. Traceweave is experimental: a draft, not a standard or production software, and no detection or false-alarm rate has been measured yet. A match is not a verdict on ownership, authorship, copying or permission.",
     },
   ];
 

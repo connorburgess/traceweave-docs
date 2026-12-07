@@ -5,6 +5,8 @@ section: Research & experiments
 status: Research record (synthetic images only; no natural-image rate claimed)
 ---
 
+This page reports an early test of fingerprinting still images, run on generated images only. It is research; Traceweave does not fingerprint images today.
+
 Run `e-img-f-2` exercises Traceweave's draft still-image fingerprint contract (PDQ and ISCC Image-Code v0 side by side) across 200 procedurally generated synthetic images and 12 deterministic edits ([RESULTS.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/experiments/image-fingerprint/results/e-img-f-2/RESULTS.md)). Scope: this is a contract-and-record check with fixed experimental thresholds (`T_pdq = 31`, `T_iscc = 7`) and no pass line; it does not measure false-match rates or performance on real photographs.
 
 ## Setup and validity conditions

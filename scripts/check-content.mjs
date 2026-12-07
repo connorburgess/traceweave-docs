@@ -24,13 +24,16 @@ const EXPECTED_FOLLOW =
 const EXPECTED_STATUS =
   "Traceweave is experimental: a draft, not a standard or production software, and no detection or false-alarm rate has been measured yet. A match is not a verdict on ownership, authorship, copying or permission.";
 
+const HOME_HEADLINE =
+  "Check whether your work was reused, and get evidence anyone can verify.";
+
+const HOME_PLAIN =
+  "It works on source code and plain-text writing. By default everything runs on your own machine, so your work is not uploaded.";
+
 const REQUIRED_TEXT_CHECKS = [
   {
     file: "src/app/page.tsx",
-    phrases: [
-      EXPECTED_OPENING,
-      EXPECTED_FOLLOW,
-    ],
+    phrases: [HOME_HEADLINE, HOME_PLAIN],
   },
   {
     file: "src/app/layout.tsx",
@@ -44,11 +47,11 @@ const REQUIRED_TEXT_CHECKS = [
   },
   {
     file: "src/lib/docs.ts",
-    phrases: [EXPECTED_OPENING, EXPECTED_FOLLOW, EXPECTED_STATUS],
+    phrases: [HOME_HEADLINE, HOME_PLAIN, EXPECTED_STATUS],
   },
   {
     file: "content/docs/concepts.md",
-    phrases: [EXPECTED_OPENING, EXPECTED_FOLLOW, EXPECTED_STATUS],
+    phrases: [HOME_HEADLINE, HOME_PLAIN, EXPECTED_STATUS],
   },
   {
     file: "content/docs/governance.md",

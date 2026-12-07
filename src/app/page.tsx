@@ -58,45 +58,92 @@ export default function HomePage() {
         <div className="home-hero-content">
           <h1>Traceweave</h1>
           <p className="home-lead">
-            Traceweave is an open specification for recognising your own work
-            when it turns up somewhere else, and for producing evidence of the
-            match that anyone can re-run and check.
+            Check whether your work was reused, and get evidence anyone can
+            verify.
           </p>
           <p className="home-lead-follow">
-            It works on source code and plain-text writing, with one shared
-            evidence format underneath and a profile for each kind of work.
-            By default everything runs on your own machine: your content and
-            your fingerprints stay with you, and nothing has to be uploaded or
-            published.
+            Traceweave is an open set of rules for doing this, with free tools.
+            It works on source code and plain-text writing. By default
+            everything runs on your own machine, so your work is not uploaded.
           </p>
           <div className="home-actions">
-            <Link href="/docs/concepts" className="btn btn-primary">
-              Start here: concepts
-            </Link>
-            <Link href="/docs/how-it-works" className="btn btn-secondary">
-              How it works (worked example)
+            <a
+              href="https://shelf.traceweave.org"
+              className="btn btn-primary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open Shelf
+            </a>
+            <Link href="/docs/concepts" className="btn btn-secondary">
+              Start here
             </Link>
             <Link
               href="/docs/limits-and-threat-model"
               className="btn btn-secondary"
             >
-              Limits &amp; threat model
+              Limits
             </Link>
           </div>
         </div>
+      </section>
+
+      <section className="home-section" aria-labelledby="do-heading">
+        <h2 id="do-heading">What you can do today</h2>
+        <div className="panel-card">
+          <ol>
+            <li>
+              <strong>Open Shelf in your browser.</strong>{" "}
+              <a
+                href="https://shelf.traceweave.org"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Traceweave Shelf
+              </a>{" "}
+              is free and needs no account. Your files stay on your device.
+            </li>
+            <li>
+              <strong>Register a work.</strong> Shelf makes a signed record that
+              names your exact file. Later, anyone with the record can check that
+              a file is the one you signed.
+            </li>
+            <li>
+              <strong>Compare it with a file you think reused it.</strong> You
+              see the passages the two share, and exactly where they sit in each
+              file. Traceweave does not search the web for copies; you bring the
+              file you want to check.
+            </li>
+            <li>
+              <strong>Share the result.</strong> Anyone with the same inputs can
+              re-run the comparison and get the same report.
+            </li>
+          </ol>
+        </div>
+        <p>
+          A match is a lead for a person to review. It is not a verdict on who
+          owns or wrote the work. The{" "}
+          <Link href="/docs/embedding-and-shelf">Shelf guide</Link> explains
+          each step, and{" "}
+          <Link href="/docs/concepts">Start here</Link> explains the ideas
+          behind it.
+        </p>
       </section>
 
       <section className="home-section" aria-labelledby="goal-heading">
         <h2 id="goal-heading">The goal</h2>
         <p>
           When something you made shows up somewhere else, you should be able
-          to check it yourself, show exactly which parts match, and hand that
-          result to someone else who can re-run it and get the same answer,
-          without giving your work to a third-party service. Traceweave is an
-          open, non-commercial specification for doing that, with free tools
-          to verify the results. It keeps three questions apart: which exact
-          file a record describes, whether another file contains similar
-          material, and what evidence supports that relationship (
+          to check it yourself. You should be able to show exactly which parts
+          match. And you should be able to hand that result to someone else,
+          who can re-run it and get the same answer. None of this should need
+          a third-party service. Traceweave is an open, non-commercial
+          specification (a public, written set of rules) for doing that.
+        </p>
+        <p>
+          It keeps three questions apart: which exact file a record describes,
+          whether another file contains similar material, and what evidence
+          supports that link. Details are in the specification on GitHub (
           <a
             href={`${SPEC_BASE}/README.md`}
             target="_blank"
@@ -117,7 +164,16 @@ export default function HomePage() {
       </section>
 
       <section className="home-section" aria-labelledby="flow-heading">
-        <h2 id="flow-heading">How the token-fingerprint flow works</h2>
+        <h2 id="flow-heading">How matching works</h2>
+        <p>
+          Traceweave turns your files into fingerprints: short codes worked
+          out from small runs of words or code. It keeps them in a private
+          catalogue that holds none of your actual content. Comparing two
+          catalogues gives a report of where they match. The diagram shows the
+          technical steps; the{" "}
+          <Link href="/docs/how-it-works">worked example</Link> walks through
+          them.
+        </p>
         <FlowDiagram />
       </section>
 
@@ -128,10 +184,10 @@ export default function HomePage() {
             <h3>What you get</h3>
             <ul>
               <li>
-                <strong>Local fingerprints, no source text kept:</strong> a
-                profile turns your files into token fingerprints with exact
-                byte positions. The private catalogue it builds stores hashes
-                and positions, not your code or prose (
+                <strong>Fingerprints that stay with you:</strong> your files
+                are turned into fingerprints on your own machine. The private
+                catalogue stores those fingerprints and their positions, not
+                your code or writing (
                 <a
                   href={`${SPEC_BASE}/spec/catalogue-report.md`}
                   target="_blank"
@@ -142,27 +198,26 @@ export default function HomePage() {
                 ).
               </li>
               <li>
-                <strong>Exactly where the overlap is:</strong> a report lists
-                each shared run with its byte span in both files, and reports
-                how much of your file appears in the other separately from how
-                similar the two files are overall. Common boilerplate can be
-                suppressed.
+                <strong>Exactly where the overlap is:</strong> a report shows
+                the position of each shared passage in both files. It shows how
+                much of your file appears in the other separately from how alike
+                the two files are overall, so a small copied part is not lost
+                inside a large file. Common boilerplate (standard text that
+                appears everywhere) can be left out.
               </li>
               <li>
-                <strong>Results anyone can re-run:</strong> the same catalogues
-                and settings always produce an identical report body, byte for
-                byte,
-                with a plain outcome: <code>match</code>,{" "}
-                <code>no-match</code>, <code>abstain</code> or{" "}
-                <code>rejected</code>. Two independent implementations, in Go
-                and Rust, reproduce the published test vectors byte for byte;
-                they are not yet public.
+                <strong>Results anyone can re-run:</strong> the same inputs
+                and settings always give an identical report, with a plain
+                outcome: <code>match</code>, <code>no-match</code>,{" "}
+                <code>abstain</code> or <code>rejected</code>. Two separately
+                written implementations, in Go and Rust, give exactly the same
+                results on the published tests; they are not yet public.
               </li>
               <li>
-                <strong>Optional signed records:</strong> you can commit to a
-                catalogue without revealing it, and sign a registration record
-                for any file offline. Signature checks are kept apart from
-                similarity results (
+                <strong>Optional signed records:</strong> you can sign a
+                record that names any file, offline. You can also commit to a
+                catalogue (publish a short code that pins it) without revealing
+                it. Signature checks are kept apart from matching results (
                 <a
                   href={`${SPEC_BASE}/spec/core.md`}
                   target="_blank"
@@ -181,10 +236,9 @@ export default function HomePage() {
                 >
                   Traceweave Shelf
                 </a>{" "}
-                lets you register a file as a signed record, verify a
-                registration, fingerprint files, compare them, and replay a
-                report, all in your browser using a WebAssembly build of the
-                engine (
+                lets you register a file, verify a record, fingerprint and
+                compare files, and replay a report. It all runs in your browser
+                (
                 <Link href="/docs/embedding-and-shelf">Shelf guide</Link>).
               </li>
             </ul>
@@ -195,20 +249,20 @@ export default function HomePage() {
             <ul>
               <li>
                 <strong>A match is not a verdict:</strong> Traceweave reports
-                checkable facts. It does not decide ownership, authorship, who
-                copied whom, or whether use was permitted. Common idioms, shared
-                dependencies and earlier copies can also match.
+                facts you can check. It does not decide ownership, authorship,
+                who copied whom, or whether use was permitted. Common phrases,
+                shared libraries and earlier copies can also match.
               </li>
               <li>
                 <strong>No match is not proof of no reuse:</strong>{" "}
                 <code>no-match</code> means there was not enough matching
-                evidence under the settings used. Deliberate edits can break
-                the overlap.
+                evidence under the settings used. Rewording or deliberate edits
+                can hide a copy.
               </li>
               <li>
                 <strong>A signature is not a similarity claim:</strong> a valid
-                signature shows that exact bytes were signed under a given key,
-                not how two works relate or who created them.
+                signature shows which key signed an exact file. It does not show
+                how two works relate, who made them, or when.
               </li>
               <li>
                 <strong>Experimental:</strong> Traceweave is a draft, not a
@@ -216,9 +270,9 @@ export default function HomePage() {
                 false-alarm rate has been measured yet.
               </li>
               <li>
-                <strong>Treat catalogues like source code:</strong> they hold no
-                source text, but anyone who has one can test guessed snippets
-                against it. Keep them private.
+                <strong>Keep catalogues private:</strong> they hold none of
+                your text, but anyone who has one can test guesses against it.
+                Keep them as private as the work itself.
               </li>
             </ul>
           </div>
@@ -231,18 +285,19 @@ export default function HomePage() {
           <ul>
             <li>
               <strong>Built on established methods:</strong> matching uses
-              winnowing over token k-grams, as in MOSS (Schleimer, Wilkerson,
-              Aiken, 2003). What Traceweave adds is an open, offline,
-              byte-for-byte reproducible specification (
+              winnowing, the method behind the MOSS code-similarity tool
+              (Schleimer, Wilkerson, Aiken, 2003). What Traceweave adds is an
+              open, offline specification whose results can be reproduced
+              exactly (
               <Link href="/docs/prior-art">Prior art</Link>).
             </li>
             <li>
               <strong>Fingerprints, not hidden marks:</strong> experiments found
-              that marks hidden in source code, or Unicode marks hidden in
-              prose, are wiped out by cheap normalization, and that image watermarks can be
-              copied onto unrelated images without the key. Embedded marks are
-              therefore treated as a finding aid at most, never as evidence of
-              origin (
+              that marks hidden in code or text are wiped out by simple
+              clean-up, such as reformatting. Image watermarks could be copied
+              onto unrelated images without the key. So Traceweave never changes
+              your files, and never treats a hidden mark as evidence of origin
+              (
               <Link href="/docs/research">Research &amp; experiments</Link>).
             </li>
           </ul>
@@ -258,8 +313,8 @@ export default function HomePage() {
           <Link href="/docs/concepts" className="nav-card">
             <span className="nav-card-title">Start here &amp; concepts</span>
             <span className="nav-card-desc">
-              Fingerprints vs embedded marks, catalogues, outcomes, provenance,
-              and glossary.
+              What you can do first, the key ideas in plain words, and a
+              glossary.
             </span>
           </Link>
           <Link href="/docs/how-it-works" className="nav-card">
@@ -291,7 +346,7 @@ export default function HomePage() {
           <Link href="/docs/faq" className="nav-card">
             <span className="nav-card-title">FAQ</span>
             <span className="nav-card-desc">
-              Plain answers about scope, privacy, and related tools.
+              Short answers about what it does, privacy, and related tools.
             </span>
           </Link>
         </div>

@@ -5,6 +5,8 @@ section: Specification
 status: Experimental draft
 ---
 
+This page explains the two kinds of evidence Traceweave produces, matches and signed records, and why they are always checked separately. It is technical; [Start here](/docs/concepts) covers the basics.
+
 Traceweave treats similarity evidence and cryptographic authentication as separate layers ([spec/core.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/core.md), [spec/attestations.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/attestations.md)). A comparison report records what two catalogues shared under a fixed configuration; cryptographic verification checks who signed a byte sequence and whether an artifact's exact digest matches.
 
 ## What a comparison report is (and is not)

@@ -5,6 +5,8 @@ section: Research & experiments
 status: Frozen before data; no held-out result yet
 ---
 
+This page describes how Traceweave's code matching is being measured on real public code. No final result exists yet.
+
 Protocol `m3-eval-draft-10` ([research/drafts/evaluation-protocol.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/drafts/evaluation-protocol.md)) specifies how the first two code profiles will be measured — Go (`go-tokens`) and Rust (`rust2024-tokens`) — on 48 public repositories without tuning on held-out data.
 
 **Status:** the protocol is frozen as `m3-eval-draft-10`, and the evaluation run is in progress. No held-out result exists yet ([ROADMAP.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/ROADMAP.md)). Every parameter in [spec/extraction.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/extraction.md) and [spec/catalogue-report.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/catalogue-report.md) remains experimental.
