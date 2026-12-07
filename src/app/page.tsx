@@ -63,10 +63,11 @@ export default function HomePage() {
             match that anyone can re-run and check.
           </p>
           <p className="home-lead-follow">
-            It is designed to cover any kind of work: source code, writing,
-            images and audio. One shared evidence format sits underneath, with a
-            profile for each medium. Your content never leaves your machine;
-            only fingerprints are compared.
+            It works on source code and plain-text writing, with one shared
+            evidence format underneath and a profile for each kind of work.
+            By default everything runs on your own machine: your content and
+            your fingerprints stay with you, and nothing has to be uploaded or
+            published.
           </p>
           <div className="home-actions">
             <Link href="/docs/concepts" className="btn btn-primary">
@@ -85,33 +86,17 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section
-        className="home-status-block"
-        aria-labelledby="where-it-stands-heading"
-      >
-        <h2 id="where-it-stands-heading" className="sr-only">
-          Where it stands today
-        </h2>
+      <section className="home-section" aria-labelledby="goal-heading">
+        <h2 id="goal-heading">The goal</h2>
         <p>
-          <strong>Where it stands today:</strong> Go, Rust, TypeScript, JavaScript, Python and plain-text draft profiles have
-          native implementation evidence. Offline-first registration is
-          implemented in a private repository. Shelf publishes browser
-          fingerprinting, comparison, report replay and a testing page;
-          WEB.3–WEB.4 flow/testing acceptance and WEB.5 browser-tool source mapping are bounded; WEB.6 remains planned in the
-          published roadmap. Audio and external timestamp acquisition remain
-          planned or gated. It is experimental and not yet evaluated on
-          real-world data.
-        </p>
-        <p className="home-status-sources">
-          See the{" "}
-          <Link href="/docs/roadmap">roadmap and gate counts</Link> (34 of 47
-          core gates met, including all 6/6 M4 gates; 31 of 55 later-profile
-          gates met, 2 negative-result <code>TXT.4</code>/<code>TXT.8</code>, 22
-          open; TypeScript <code>ts-tokens</code>, Python{" "}
-          <code>py-tokens</code>, and plain text <code>text-plain</code>{" "}
-          implemented in Rust and Go; normative M4 registration{" "}
-          <code>draft-5</code> and pure-Rust WASM <code>WEB.1</code>–
-          <code>WEB.2</code> verified). Sources:{" "}
+          When something you made shows up somewhere else, you should be able
+          to check it yourself, show exactly which parts match, and hand that
+          result to someone else who can re-run it and get the same answer,
+          without giving your work to a third-party service. Traceweave is an
+          open, non-commercial specification for doing that, with free tools
+          to verify the results. It keeps three questions apart: which exact
+          file a record describes, whether another file contains similar
+          material, and what evidence supports that relationship (
           <a
             href={`${SPEC_BASE}/README.md`}
             target="_blank"
@@ -121,21 +106,13 @@ export default function HomePage() {
           </a>
           ,{" "}
           <a
-            href={`${SPEC_BASE}/ROADMAP.md`}
+            href={`${SPEC_BASE}/spec/core.md`}
             target="_blank"
             rel="noopener noreferrer"
           >
-            ROADMAP.md
-          </a>{" "}
-          (pilot languages and later profiles),{" "}
-          <a
-            href={`${SPEC_BASE}/profiles/README.md`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            profiles/README.md
+            spec/core.md
           </a>
-          .
+          ).
         </p>
       </section>
 
@@ -145,17 +122,16 @@ export default function HomePage() {
       </section>
 
       <section className="home-section" aria-labelledby="can-cannot-heading">
-        <h2 id="can-cannot-heading">
-          What a report records — and what stays out of scope
-        </h2>
+        <h2 id="can-cannot-heading">What you get, and what it does not claim</h2>
         <div className="two-col-grid">
           <div className="panel-card">
-            <h3>What a report records</h3>
+            <h3>What you get</h3>
             <ul>
               <li>
-                <strong>Shared token runs with exact byte spans:</strong>{" "}
-                half-open UTF-8 byte offsets in both reference and candidate
-                files where winnowed k-gram hashes align on the same diagonal (
+                <strong>Local fingerprints, no source text kept:</strong> a
+                profile turns your files into token fingerprints with exact
+                byte positions. The private catalogue it builds stores hashes
+                and positions, not your code or prose (
                 <a
                   href={`${SPEC_BASE}/spec/catalogue-report.md`}
                   target="_blank"
@@ -166,33 +142,25 @@ export default function HomePage() {
                 ).
               </li>
               <li>
-                <strong>
-                  Fragment containment separate from whole-file similarity:
-                </strong>{" "}
-                unreduced raw counts (for example{" "}
-                <code>14/14</code> reference-in-candidate containment alongside{" "}
-                <code>14/39</code> whole-file Jaccard in{" "}
-                <a
-                  href={`${SPEC_BASE}/test-vectors/matching/example-report.json`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  example-report.json
-                </a>
-                ).
+                <strong>Exactly where the overlap is:</strong> a report lists
+                each shared run with its byte span in both files, and reports
+                how much of your file appears in the other separately from how
+                similar the two files are overall. Common boilerplate can be
+                suppressed.
               </li>
               <li>
-                <strong>Reproducible, offline reports:</strong> two runs or two
-                implementations produce identical canonical report body bytes
-                from catalogues and configuration alone, with explicit{" "}
-                <code>match</code>, <code>no-match</code>, <code>abstain</code>,
-                and <code>rejected</code> outcomes.
+                <strong>Results anyone can re-run:</strong> the same catalogues
+                and settings always produce an identical report body, byte for
+                byte,
+                with a plain outcome: <code>match</code>,{" "}
+                <code>no-match</code>, <code>abstain</code> or{" "}
+                <code>rejected</code>. Independent Go and Rust implementations
+                agree on the published test vectors.
               </li>
               <li>
-                <strong>Separate cryptographic checks (in progress):</strong>{" "}
-                exact-byte catalogue commitments (
-                <code>sha256-salted-catalogue-v1</code>) and experimental Go/Rust
-                DSSE envelope interoperability kept strictly separate from
+                <strong>Optional signed records:</strong> you can commit to a
+                catalogue without revealing it, and sign a registration record
+                for any file offline. Signature checks are kept apart from
                 similarity results (
                 <a
                   href={`${SPEC_BASE}/spec/core.md`}
@@ -203,92 +171,84 @@ export default function HomePage() {
                 </a>
                 ).
               </li>
+              <li>
+                <strong>A browser tool:</strong>{" "}
+                <a
+                  href="https://shelf.traceweave.org"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Traceweave Shelf
+                </a>{" "}
+                fingerprints, compares and replays reports in your browser using
+                a WebAssembly build of the engine, and can register files as
+                signed records and check registration records (
+                <Link href="/docs/embedding-and-shelf">Shelf guide</Link>).
+              </li>
             </ul>
           </div>
 
           <div className="panel-card">
-            <h3>Out of scope</h3>
+            <h3>What it does not claim</h3>
             <ul>
               <li>
-                <strong>Ownership and permission calls:</strong> Traceweave
-                produces checkable facts about your work — byte digests, shared
-                spans, decoded mark bits, and signature checks. It does not lock
-                content, and it does not make the call on ownership, authorship,
-                direction of copying, or permission. Common idioms, shared
-                dependencies, and earlier copies can also match. What you do
-                with the evidence is up to you.
+                <strong>A match is not a verdict:</strong> Traceweave reports
+                checkable facts. It does not decide ownership, authorship, who
+                copied whom, or whether use was permitted. Common idioms, shared
+                dependencies and earlier copies can also match.
               </li>
               <li>
-                <strong>Absence of reuse:</strong> <code>no-match</code> means
-                insufficient matching evidence under the active configuration.
-                Inserting or altering one token every <code>k &minus; 1</code>{" "}
-                tokens breaks k-gram overlap.
+                <strong>No match is not proof of no reuse:</strong>{" "}
+                <code>no-match</code> means there was not enough matching
+                evidence under the settings used. Deliberate edits can break
+                the overlap.
               </li>
               <li>
-                <strong>Calibrated accuracy:</strong> the M3 held-out
-                evaluation has not been run yet. Experimental parameters (such
-                as <code>k = 5, w = 4</code>) carry no measured precision,
-                recall, or false-alarm rate.
+                <strong>A signature is not a similarity claim:</strong> a valid
+                signature shows that exact bytes were signed under a given key,
+                not how two works relate or who created them.
+              </li>
+              <li>
+                <strong>Experimental:</strong> Traceweave is a draft, not a
+                standard or production software, and no detection or
+                false-alarm rate has been measured yet.
+              </li>
+              <li>
+                <strong>Treat catalogues like source code:</strong> they hold no
+                source text, but anyone who has one can test guessed snippets
+                against it. Keep them private.
               </li>
             </ul>
           </div>
         </div>
       </section>
 
-      <section className="home-section" aria-labelledby="negative-results-heading">
-        <h2 id="negative-results-heading">Measured limits and findings</h2>
+      <section className="home-section" aria-labelledby="findings-heading">
+        <h2 id="findings-heading">Grounded in research</h2>
         <div className="panel-card">
           <ul>
             <li>
-              <strong>Embedded marks in source code reset under cheap normalization:</strong>{" "}
-              in the synthetic Go and Rust carrier experiments, 55 of 55 nonzero
-              states per language survived formatters (<code>gofmt</code>/
-              <code>rustfmt</code>) but all 55 of 55 were reset by cheap
-              normalization, and a four-repository public census established zero
-              safe eligible sites (
-              <Link href="/docs/research/synthetic-carriers">
-                SYN.1&ndash;SYN.5
-              </Link>
-              ). None of the five code-watermarking papers reviewed in{" "}
-              <Link href="/docs/research/lane-06-code-carriers">Lane 06</Link>{" "}
-              cleared the project bar.
+              <strong>Built on established methods:</strong> matching uses
+              winnowing over token k-grams, as in MOSS (Schleimer, Wilkerson,
+              Aiken, 2003). What Traceweave adds is an open, offline,
+              byte-for-byte reproducible specification (
+              <Link href="/docs/prior-art">Prior art</Link>).
             </li>
             <li>
-              <strong>Embedded marks in existing prose reset under canonical folding:</strong>{" "}
-              <Link href="/docs/research/lane-09-text-profile">Lane 09</Link>{" "}
-              found that Unicode homoglyph and zero-width carriers are erased by
-              one published canonical fold (NFKC + UTS #39 skeleton + deleting{" "}
-              <code>Default_Ignorable_Code_Point</code>), and set aside learned
-              lexical rewriting (AWT).
-            </li>
-            <li>
-              <strong>Image watermarks act as a finding aid, not origin evidence:</strong>{" "}
-              reviewed post-hoc schemes (TrustMark-Q, PixelSeal) have public,
-              unkeyed encoders and decoders, so anyone can decode a mark and
-              re-embed it onto an unrelated image without the key, and each
-              scheme has cheap removals such as ReMark or regeneration (
-              <Link href="/docs/research/image-mark-study">
-                e-img-m-2 results
-              </Link>
-              ,{" "}
-              <Link href="/docs/research/lane-10-image-profile">Lane 10</Link>).
-              In the measured <code>e-img-m-2</code> run (100 synthetic images
-              per scheme), both TrustMark-Q and PixelSeal matched 100/100 clean
-              images, but keyless re-embed succeeded 100/100 for both (and
-              residual transplant 82/100 and 90/100; ReMark left 1/100 for
-              TrustMark-Q).
-            </li>
-            <li>
-              <strong>Core matching builds on established prior art:</strong>{" "}
-              winnowing over token k-grams follows MOSS (Schleimer, Wilkerson,
-              Aiken, 2003) and sits alongside JPlag, Dolos, and SCANOSS (
-              <Link href="/docs/prior-art">Prior art</Link>). The contribution
-              here is the open, byte-deterministic, offline specification —
-              verified by two independent implementations — rather than a new
-              similarity algorithm.
+              <strong>Fingerprints, not hidden marks:</strong> experiments found
+              that marks hidden in source code, or Unicode marks hidden in
+              prose, are wiped out by cheap normalization, and that image watermarks can be
+              copied onto unrelated images without the key. Embedded marks are
+              therefore treated as a finding aid at most, never as evidence of
+              origin (
+              <Link href="/docs/research">Research &amp; experiments</Link>).
             </li>
           </ul>
         </div>
+        <p>
+          What is being worked on next, and how progress is checked, is on the{" "}
+          <Link href="/docs/roadmap">roadmap</Link>.
+        </p>
       </section>
 
       <section className="home-section" aria-labelledby="explore-heading">
@@ -311,29 +271,27 @@ export default function HomePage() {
           <Link href="/docs/profiles" className="nav-card">
             <span className="nav-card-title">Profiles</span>
             <span className="nav-card-desc">
-              First code profiles (Go and Rust), TypeScript, Python, and plain
-              text stage 1, still-image studies, and planned media.
+              Go, Rust, TypeScript and JavaScript, Python, and plain text, plus
+              image and audio research.
             </span>
           </Link>
           <Link href="/docs/research" className="nav-card">
             <span className="nav-card-title">Research &amp; experiments</span>
             <span className="nav-card-desc">
-              Lanes 06&ndash;12, synthetic code carriers, image studies, and M3
-              evaluation protocol.
+              Code and text carriers, image studies, and the evaluation
+              protocol.
             </span>
           </Link>
           <Link href="/docs/roadmap" className="nav-card">
             <span className="nav-card-title">Roadmap &amp; status</span>
             <span className="nav-card-desc">
-              Gate counts (M0&ndash;M5 and later profiles), what is met, and
-              what remains open.
+              What is being worked on and how progress is checked.
             </span>
           </Link>
           <Link href="/docs/faq" className="nav-card">
             <span className="nav-card-title">FAQ</span>
             <span className="nav-card-desc">
-              Plain answers about scope, evaluation status, privacy, and related
-              tools.
+              Plain answers about scope, privacy, and related tools.
             </span>
           </Link>
         </div>
