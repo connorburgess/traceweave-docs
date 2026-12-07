@@ -15,12 +15,6 @@ const FORBIDDEN_PHRASES = [
   ["military", "grade"].join("-"),
 ];
 
-const EXPECTED_OPENING =
-  "Traceweave is an open specification for recognising your own work when it turns up somewhere else, and for producing evidence of the match that anyone can re-run and check.";
-
-const EXPECTED_FOLLOW =
-  "It works on source code and plain-text writing, with one shared evidence format underneath and a profile for each kind of work. By default everything runs on your own machine: your content and your fingerprints stay with you, and nothing has to be uploaded or published.";
-
 const EXPECTED_STATUS =
   "Traceweave is experimental: a draft, not a standard or production software, and no detection or false-alarm rate has been measured yet. A match is not a verdict on ownership, authorship, copying or permission.";
 
@@ -38,7 +32,7 @@ const REQUIRED_TEXT_CHECKS = [
   {
     file: "src/app/layout.tsx",
     phrases: [
-      EXPECTED_OPENING,
+      HOME_HEADLINE,
       "openGraph:",
       'import "@fontsource/ibm-plex-sans/400.css";',
       'import "@fontsource/ibm-plex-mono/400.css";',
@@ -83,7 +77,7 @@ const REQUIRED_TEXT_CHECKS = [
   },
   {
     file: "README.md",
-    phrases: [EXPECTED_OPENING],
+    phrases: [HOME_HEADLINE, HOME_PLAIN],
   },
   {
     file: "src/components/SeatbeltLabsLink.tsx",

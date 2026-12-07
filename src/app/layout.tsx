@@ -13,7 +13,7 @@ import { DocsMotion } from "@/components/DocsMotion";
 import "./globals.css";
 
 const SITE_DESCRIPTION =
-  "Traceweave is an open specification for recognising your own work when it turns up somewhere else, and for producing evidence of the match that anyone can re-run and check.";
+  "Check whether your work was reused, and get evidence anyone can verify. Traceweave is an open specification with free tools for source code and plain-text writing, and by default it runs on your own machine.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://docs.traceweave.org"),
