@@ -6,6 +6,8 @@ status: Experimental draft (extraction draft-1, catalogue/report draft-2)
 showWinnowingDiagram: true
 ---
 
+This page walks through how Traceweave compares files, step by step, using a real example from the published tests. It is technical; for the ideas in plain words, start with [Start here](/docs/concepts).
+
 Traceweave's current token-fingerprint baseline — exercised first through the Go and Rust case-study profiles — runs in three deterministic stages: **extraction**, **catalogue construction**, and **catalogue-only comparison** ([spec/extraction.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/extraction.md), [spec/catalogue-report.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/catalogue-report.md)), emitting deterministic, byte-identical reports. Every step is defined down to exact bytes; two independent implementations (in Rust and Go) serve as evidence that the specification can be implemented independently with byte-identical outputs.
 
 ## Stage 1: Extraction

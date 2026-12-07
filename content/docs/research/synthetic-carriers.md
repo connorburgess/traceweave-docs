@@ -5,6 +5,8 @@ section: Research & experiments
 status: Measured research records (negative and inconclusive results)
 ---
 
+This page reports tests of hiding marks in source code. The marks did not survive simple clean-up, so Traceweave does not use them.
+
 The synthetic code-carrier studies (`SYN.1`–`SYN.5`) tested narrow syntax and naming carriers in Go and Rust against formatters, cheap normalization, fragment relocation, signal transplantation, and a four-repository public-code eligibility census. While the carriers survived `gofmt` and `rustfmt` (**55 of 55** nonzero states per language), cheap normalization reset all **55 of 55** states in both languages, same-context transplants decoded cleanly, and the four-repository census established **zero** safe eligible sites.
 
 ## Synthetic carrier experiments (`SYN.1`–`SYN.3`)

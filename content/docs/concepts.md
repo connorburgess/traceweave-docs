@@ -1,27 +1,46 @@
 ---
 title: Start here & concepts
-description: Core vocabulary and separation of concerns in Traceweave — fingerprints, embedded marks, catalogues, reports, outcomes, and provenance.
+description: What you can do first with Traceweave, the key ideas in plain words, and the technical detail and glossary behind them.
 section: Overview
 ---
 
-Traceweave is an open specification for recognising your own work when it turns up somewhere else, and for producing evidence of the match that anyone can re-run and check.
+Check whether your work was reused, and get evidence anyone can verify. This page shows what you can do first, then explains the ideas behind Traceweave in plain words. The technical detail comes after.
 
-It works on source code and plain-text writing, with one shared evidence format underneath and a profile for each kind of work. By default everything runs on your own machine: your content and your fingerprints stay with you, and nothing has to be uploaded or published.
+Traceweave is an open specification (a public, written set of rules) with free tools. It works on source code and plain-text writing. By default everything runs on your own machine, so your work is not uploaded.
 
 > [!NOTE]
 > Traceweave is experimental: a draft, not a standard or production software, and no detection or false-alarm rate has been measured yet. A match is not a verdict on ownership, authorship, copying or permission. What is planned is on the [roadmap](/docs/roadmap).
 
-Beneath that shared model, Traceweave separates three distinct questions ([README.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/README.md)):
+## What you can do first
 
-1. **Exact identity:** Which exact byte sequence does a record describe?
-2. **Observed similarity:** Does another file contain runs of tokens that match your work?
-3. **Verification and review:** What cryptographic signatures, signer trust policies, timestamps, or historical origin records support a review?
+1. **Open [Traceweave Shelf](https://shelf.traceweave.org).** It is a free tool that runs in your browser and needs no account. Your files stay on your device.
+2. **Register a work.** Shelf makes a signed record that names your exact file. Anyone you give the record to can later check that a file is byte for byte the one you signed.
+3. **Compare.** Compare your work with a file you think reused it. The result shows the passages they share and where each one sits. Traceweave does not search the web for copies; you bring the file you want to check.
+4. **Share or re-check.** Anyone with the same inputs can re-run the comparison and get an identical report.
 
-Keeping these questions separate is the central rule of [spec/core.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/core.md). A valid signature authenticates bytes under a key; it does not establish how two works relate or who authored them.
+The [Shelf guide](/docs/embedding-and-shelf) covers each step and its limits.
+
+## The ideas in plain words
+
+- **Fingerprint:** a set of short codes worked out from small runs of words or code in a file. Passages that match give the same codes, so they can be compared without sharing the text.
+- **Catalogue:** the private file that stores your fingerprints and where they came from. It holds none of your text, but keep it private: anyone who has it can test guesses against it.
+- **Report:** the result of comparing two catalogues. It lists where they match and gives a plain outcome, such as `match` or `no-match`.
+- **Registration record:** a signed statement that names the exact bytes of a file. It shows which key signed. On its own, it does not show who made the work or when.
+- **Profile:** the rules for one kind of work, such as Python code or plain text. See [Profiles](/docs/profiles).
+
+Traceweave keeps three questions apart, and answers each one on its own ([README.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/README.md)):
+
+1. **Exact identity:** which exact file does a record describe?
+2. **Observed similarity:** does another file contain runs of words or code that match your work?
+3. **Verification and review:** what signatures, timestamps or other records support a person's review?
+
+Keeping these questions separate is the central rule of [spec/core.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/core.md). A valid signature shows that a key signed some exact bytes. It does not show how two works relate or who made them.
+
+The rest of this page goes into the technical detail behind each idea, ending with a glossary.
 
 ## Fingerprints versus embedded marks
 
-Traceweave treats extracted fingerprints, embedded marks, and provenance records as three separate mechanisms ([docs/use-cases.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/docs/use-cases.md)):
+An embedded mark is a hidden signal added to a work before it is shared, such as a watermark. Traceweave does not use them as evidence. It treats extracted fingerprints, embedded marks, and provenance records (signed records about a file) as three separate mechanisms ([docs/use-cases.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/docs/use-cases.md)):
 
 | Mechanism | Modifies original content? | What it produces | Status today |
 | --- | --- | --- | --- |
@@ -33,7 +52,7 @@ An embedded mark and an extracted fingerprint are never interchangeable, and the
 
 ## Catalogues
 
-A **catalogue** (`traceweave-catalogue-draft-2`) stores the extracted fingerprints of one or more reference or candidate artifacts, bound to one exact extraction configuration ([spec/catalogue-report.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/catalogue-report.md)).
+A catalogue is the private store of your fingerprints. In technical terms, a **catalogue** (`traceweave-catalogue-draft-2`) stores the extracted fingerprints of one or more reference or candidate artifacts, bound to one exact extraction configuration ([spec/catalogue-report.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/catalogue-report.md)).
 
 - **No source text is stored:** a catalogue omits source code, token text, token lists, normalized values, non-selected k-grams, window selections, timestamps, identities, licence data, and signatures.
 - **Every examined artifact gets an entry:** including `ok`, `insufficient-tokens`, and `error` entries.
@@ -41,7 +60,7 @@ A **catalogue** (`traceweave-catalogue-draft-2`) stores the extracted fingerprin
 
 ## Reports and outcomes
 
-Comparison reads **only** catalogues and a comparison configuration — never source files — and emits a report document (`traceweave-report-draft-2`) split into two parts ([spec/catalogue-report.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/catalogue-report.md)):
+A comparison never looks at your files, only at catalogues. Technically, comparison reads **only** catalogues and a comparison configuration — never source files — and emits a report document (`traceweave-report-draft-2`) split into two parts ([spec/catalogue-report.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/catalogue-report.md)):
 
 - **`body`:** canonical JSON (RFC 8785 / JCS with sorted keys, no whitespace, no trailing newline). Two runs or two conforming implementations must produce identical bytes and an identical `bodySha256`.
 - **`provenance`:** non-deterministic run metadata (implementation name, version, commit, `specCommit`, `bodySha256`, `comparisonConfigSha256`, optional claimed `generatedAt`), excluded from body-byte equality.
@@ -58,7 +77,7 @@ Every report, pair, and channel mode resolves to a closed outcome vocabulary:
 
 ### Containment versus whole-file similarity
 
-Traceweave always reports directional fragment containment and whole-file Jaccard similarity as **separate unreduced integer fractions** ([spec/catalogue-report.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/catalogue-report.md)):
+Traceweave reports two different numbers: how much of one file appears in the other, and how alike the two files are overall. Technically, it always reports directional fragment containment and whole-file Jaccard similarity as **separate unreduced integer fractions** ([spec/catalogue-report.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/catalogue-report.md)):
 
 - `containment.referenceInCandidate`: shared distinct hashes divided by reference distinct hashes (`|H_R ∩ H_C| / |H_R|`).
 - `containment.candidateInReference`: shared distinct hashes divided by candidate distinct hashes (`|H_R ∩ H_C| / |H_C|`).
@@ -68,7 +87,7 @@ Separating these prevents a copied function embedded inside a much larger host f
 
 ## Provenance and review packets
 
-Comparison reports record matching observations only; fields for ownership, signatures, trust, ranking, or context notes stay out of the report schema ([spec/catalogue-report.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/catalogue-report.md)). Instead:
+A report says only what matched. Anything about who made a work, signatures or licences lives in separate records. Technically, comparison reports record matching observations only; fields for ownership, signatures, trust, ranking, or context notes stay out of the report schema ([spec/catalogue-report.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/catalogue-report.md)). Instead:
 
 - **Exact-byte commitments** (`sha256-salted-catalogue-v1`) bind a public record to private catalogue bytes using a 32-byte random nonce without disclosing the catalogue until opened ([spec/core.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/core.md)).
 - **Attestations** use a restricted in-toto Statement v1 / DSSE envelope adapter to authenticate exact payload bytes; signature validity, signer trust, subject digest, and timestamp verification are reported independently ([spec/attestations.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/attestations.md)).
