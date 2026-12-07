@@ -1,11 +1,11 @@
 ---
-title: "Lane 06: Practical code carriers"
+title: "Code watermarking review: practical code carriers"
 description: Primary-evidence review of SrcMarker, RoSeMary, and SEW, plus claim-by-claim audit of an incoming report proposing AST commutative-pair watermarking.
 section: Research & experiments
 status: Evidence review & report audit (2026-11-22)
 ---
 
-Lane 06 reviewed published code-watermarking systems (SrcMarker, RoSeMary, and SEW) against primary sources and audited an external report proposing AST commutative-pair watermarking ([research/lanes/06-evidence-review.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/06-evidence-review.md)). None of the reviewed candidates cleared the project's carrier bar, so no Go or Rust production carrier or new code-embedding experiment was selected ([research/research-06-08-checkpoint.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/research-06-08-checkpoint.md)).
+This review covered published code-watermarking systems (SrcMarker, RoSeMary, and SEW) against primary sources and audited an external report proposing AST commutative-pair watermarking ([research/lanes/06-evidence-review.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/06-evidence-review.md)). None of the reviewed candidates cleared the project's carrier bar, so no Go or Rust production carrier or new code-embedding experiment was selected ([research/research-06-08-checkpoint.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/research-06-08-checkpoint.md)).
 
 ## Primary candidates reviewed
 
@@ -17,7 +17,7 @@ All external papers and repositories were inspected read-only on 2026-11-22 with
 | **RoSeMary** | Zhang et al., arXiv:2502.02068v3 (2026-08-11) | Post-hoc CodeT5-guided syntax/name selection, 4-bit messages, ZK verification framing. Table 6 reports post-refactor FPR **0.30** for both C++ and Java at a 3/4-bit threshold. | Cryptographic proof of extraction relation does not establish host ancestry or semantic safety. No pinned author implementation/licence located in bounded inspection. |
 | **SEW** | Lim, Jin, Han, arXiv:2609.39414v1 (2026-09-30); MIT repo `3c873186` | Post-hoc keyed style rewriting + human-style frequency calibration on Python/Java/C++. Complete target reversal yields **0% detection** (§5.3); short/invalid inputs limited (App. H). | Keyed signal presence test, not arbitrary authenticated identity payload. Static code audit uncovered two decisive flags (below). |
 
-Together with **CLASP** (reference-assisted, 2–32 bits tested, no typed safe subset or Go/Rust measurement) and **PLACEMARK** (Python-only; authors note Go loses the placement property) audited in Lane 07, all five code candidates failed to clear the project bar ([research/research-06-08-checkpoint.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/research-06-08-checkpoint.md)).
+Together with **CLASP** (reference-assisted, 2–32 bits tested, no typed safe subset or Go/Rust measurement) and **PLACEMARK** (Python-only; authors note Go loses the placement property) audited in the [fragment recovery review](/docs/research/lane-07-fragment-recovery), all five code candidates failed to clear the project bar ([research/research-06-08-checkpoint.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/research-06-08-checkpoint.md)).
 
 ### Two static audit flags in SEW
 
