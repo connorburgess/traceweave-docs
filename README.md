@@ -2,7 +2,7 @@
 
 Source for [docs.traceweave.org](https://docs.traceweave.org), the documentation website for [Traceweave](https://github.com/connorburgess/traceweave-spec).
 
-Traceweave is an open specification for recognising your own work when it turns up somewhere else, and for producing evidence of the match that anyone can re-run and check.
+Check whether your work was reused, and get evidence anyone can verify. Traceweave is an open specification (a public, written set of rules) for doing this, with free tools. It works on source code and plain-text writing. By default everything runs on your own machine, so your work is not uploaded.
 
 ## What Traceweave is for
 
