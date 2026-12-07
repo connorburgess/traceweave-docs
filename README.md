@@ -48,7 +48,7 @@ SPEC_CHECKOUT_DIR=/path/to/traceweave-spec npm run check:content
 - Fonts are self-hosted; documentation pages are generated as static files.
 - Client-side search over a build-time static index.
 - Light and dark themes (light default, with a two-state toggle saved in `localStorage`).
-- Site analytics: the root layout configures Vercel Analytics (`@vercel/analytics/next`) and Speed Insights (`@vercel/speed-insights/next`). In production builds it also configures Google Analytics, Microsoft Clarity and the Cloudflare Web Analytics beacon. These apply to visitors of this documentation site only; they are not part of Traceweave or its tools. This describes source configuration, not verified runtime network, cookie or privacy behaviour.
+- The documentation site uses standard analytics; see the [privacy policy](https://seatbeltlabs.com/privacy).
 
 ## Dependencies
 
