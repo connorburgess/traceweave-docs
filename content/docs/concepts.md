@@ -6,10 +6,10 @@ section: Overview
 
 Traceweave is an open specification for recognising your own work when it turns up somewhere else, and for producing evidence of the match that anyone can re-run and check.
 
-It is designed to cover any kind of work: source code, writing, images and audio. One shared evidence format sits underneath, with a profile for each medium. Your content never leaves your machine; only fingerprints are compared.
+It works on source code and plain-text writing, with one shared evidence format underneath and a profile for each kind of work. By default everything runs on your own machine: your content and your fingerprints stay with you, and nothing has to be uploaded or published.
 
 > [!NOTE]
-> **Where it stands today:** Go, Rust, TypeScript, JavaScript, Python and plain-text draft profiles have native implementation evidence. Offline-first registration is implemented in a private repository. Shelf publishes browser fingerprinting, comparison, report replay and a testing page; WEB.3–WEB.4 flow/testing acceptance and WEB.5 browser-tool source mapping are bounded; WEB.6 remains planned in the published roadmap. Audio and external timestamp acquisition remain planned or gated. It is experimental and not yet evaluated on real-world data. (Sources: [README.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/README.md), [ROADMAP.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/ROADMAP.md), [profiles/README.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/profiles/README.md).)
+> Traceweave is experimental: a draft, not a standard or production software, and no detection or false-alarm rate has been measured yet. A match is not a verdict on ownership, authorship, copying or permission. Progress is tracked on the [roadmap](/docs/roadmap).
 
 Beneath that shared model, Traceweave separates three distinct questions ([README.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/README.md)):
 
