@@ -1,0 +1,43 @@
+# Traceweave documentation
+
+> Check whether your work was reused, and get evidence anyone can verify. Traceweave is an open set of rules for doing this, with free tools. It works on source code and plain-text writing. Traceweave is a draft, not a standard or production software, and no detection or false-alarm rate has been measured yet.
+
+## Overview
+
+- [Home](https://docs.traceweave.org/)
+- [Start here & concepts](https://docs.traceweave.org/docs/concepts)
+- [How it works](https://docs.traceweave.org/docs/how-it-works)
+
+## Specification
+
+- [Profiles](https://docs.traceweave.org/docs/profiles)
+- [Evidence & provenance](https://docs.traceweave.org/docs/evidence-and-provenance)
+- [Embedding & Shelf checklist](https://docs.traceweave.org/docs/embedding-and-shelf)
+- [Limits & threat model](https://docs.traceweave.org/docs/limits-and-threat-model)
+
+## Research & experiments
+
+- [Research overview](https://docs.traceweave.org/docs/research)
+- [Synthetic code carriers & census](https://docs.traceweave.org/docs/research/synthetic-carriers)
+- [Code watermarking review](https://docs.traceweave.org/docs/research/lane-06-code-carriers)
+- [Fragment recovery review](https://docs.traceweave.org/docs/research/lane-07-fragment-recovery)
+- [Cross-media architecture review](https://docs.traceweave.org/docs/research/lane-08-cross-media)
+- [Text profile evidence](https://docs.traceweave.org/docs/research/lane-09-text-profile)
+- [Image profile evidence](https://docs.traceweave.org/docs/research/lane-10-image-profile)
+- [External feedback audit](https://docs.traceweave.org/docs/research/lane-11-external-feedback)
+- [Image fingerprint study](https://docs.traceweave.org/docs/research/image-fingerprint-study)
+- [Image watermark study](https://docs.traceweave.org/docs/research/image-mark-study)
+- [Go & Rust evaluation protocol](https://docs.traceweave.org/docs/research/evaluation-protocol)
+
+## Project
+
+- [Roadmap](https://docs.traceweave.org/docs/roadmap)
+- [Prior art](https://docs.traceweave.org/docs/prior-art)
+- [FAQ](https://docs.traceweave.org/docs/faq)
+- [Governance](https://docs.traceweave.org/docs/governance)
+- [Contributing & licences](https://docs.traceweave.org/docs/contributing)
+- [Source index](https://docs.traceweave.org/docs/sources)
+
+## Full text
+
+- [All documentation in Markdown](https://docs.traceweave.org/llms-full.txt)

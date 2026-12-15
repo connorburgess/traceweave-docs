@@ -12,3 +12,6 @@ next-env.d.ts
 *.log
 .DS_Store
 .env*
+
+/public/read/
+/public/llms-full.txt
