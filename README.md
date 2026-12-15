@@ -61,3 +61,13 @@ SPEC_CHECKOUT_DIR=/path/to/traceweave-spec npm run check:content
 ## Licensing
 
 Documentation prose is licensed under CC BY 4.0 ([LICENSES/CC-BY-4.0.txt](LICENSES/CC-BY-4.0.txt)). Site source code, scripts, configuration, and code blocks are licensed under Apache-2.0 ([LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt)). See [LICENSE.md](LICENSE.md).
+
+## Reading formats
+
+`/llms.txt` indexes the published documentation. The production build makes `/llms-full.txt` from the same Markdown served for the individual pages. The homepage comes from the prerendered page. Articles use the published Markdown, including the title, description and status. Reading formats omit email addresses and interactive controls.
+
+The proxy only rewrites a public page for a Markdown preference or a reviewed reader accepting simplified HTML. Original HTML and search traffic continue through Next.js. Reader identifiers are presentation hints only.
+
+Reader identifiers were reviewed on 2026-12-15 against the Cloudflare Radar Bots Directory, Mistral Crawlers documentation and Perplexity Crawlers documentation.
+
+After `npm run build`, run `npm start` and `npm run check:readers` in separate terminals. This checks the guide against the sitemap, compares headings with both alternate formats and verifies the combined text.
