@@ -237,8 +237,8 @@ export function DocsShell({
       <footer className="site-footer">
         <div className="footer-inner">
           <div className="footer-status">
-            <strong>Status:</strong> Experimental specification — not yet
-            evaluated on real-world data.
+            <strong>Experimental draft.</strong> No general detection or
+            false-alarm rate is claimed.
           </div>
           <div className="footer-meta">
             <div className="footer-legal">

@@ -2,21 +2,15 @@
 
 Source for [docs.traceweave.org](https://docs.traceweave.org), the documentation website for [Traceweave](https://github.com/connorburgess/traceweave-spec).
 
-Check whether your work was reused, and get evidence anyone can verify. Traceweave is an open specification (a public, written set of rules) for doing this, with free tools. It works on source code and plain-text writing. By default everything runs on your own machine, so your work is not uploaded.
+Check whether your work was reused, and get evidence anyone can verify. Traceweave is an open, non-commercial specification with free verification tools. It works on source code and plain-text writing. By default everything runs on your own machine, so your work is not uploaded.
 
 ## What Traceweave is for
 
-When something you made shows up somewhere else, you should be able to check it yourself, point to exactly which parts match, and give that result to someone else who can re-run it and get the same answer, without handing your work to a third-party service. Traceweave is an open, non-commercial specification for doing that, with free tools to verify the results.
+- [Compare two samples in Shelf](https://shelf.traceweave.org#compare) or [read a worked example](https://docs.traceweave.org/docs/how-it-works#worked-comparison-example-go-function-in-host). The report shows matching byte ranges and separates containment from whole-file similarity. The same catalogues and settings reproduce the report body.
+- [Check a signed record](https://docs.traceweave.org/docs/evidence-and-provenance) to see which key signed a statement about a file. Registration is optional. A match cannot establish ownership, authorship, copying or permission. A comparison can miss reuse.
+- [Review what sharing reveals](https://docs.traceweave.org/docs/limits-and-threat-model#privacy-limits-of-catalogues-and-reports). People with a catalogue can test guesses about the text. Reports reveal file digests and match locations. Requesting external time evidence contacts outside services.
 
-- **Local by default:** fingerprints are extracted and compared on your own machine. Your content and your catalogues stay with you; nothing has to be uploaded or published.
-- **Source code and writing:** profiles cover Go, Rust, TypeScript and JavaScript, Python, and plain text, with one shared evidence format underneath.
-- **Exact, reproducible reports:** a report shows each shared run of tokens with its byte span in both files, reports containment separately from overall similarity, and ends in a plain outcome (`match`, `no-match`, `abstain` or `rejected`). The same inputs always give an identical report body, and two independent implementations, in Go and Rust, reproduce the published test vectors byte for byte (they are not yet public).
-- **Optional signed records:** you can commit to a catalogue without revealing it, and sign a registration record for any file offline. Signature checks stay separate from similarity results.
-- **In the browser:** [Traceweave Shelf](https://shelf.traceweave.org) lets you register a file as a signed record, verify a registration, fingerprint files, compare them and replay a report, all in your browser using a WebAssembly build of the engine.
-
-Traceweave is experimental: a draft, not a standard or production software, and no detection or false-alarm rate has been measured yet. A match is not a verdict on ownership, authorship, copying or permission, and `no-match` does not show that no reuse happened. Catalogues hold no source text, but anyone who has one can test guessed snippets against it, so keep them private.
-
-What is planned is in the specification's [ROADMAP.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/ROADMAP.md) and on the site's [roadmap page](https://docs.traceweave.org/docs/roadmap).
+Traceweave is an experimental draft. The [profiles](https://docs.traceweave.org/docs/profiles) cover Go, Rust, TypeScript, Python and plain text. JavaScript, JSX and TSX have separate published rules and unreleased tools. The [roadmap](https://docs.traceweave.org/docs/roadmap) distinguishes the published [Go and Rust evaluation](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/README.md#what-has-been-measured) from general accuracy claims. See [ROADMAP.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/ROADMAP.md) for the full plan.
 
 ## Local development
 

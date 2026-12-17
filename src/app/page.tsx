@@ -62,18 +62,18 @@ export default function HomePage() {
             verify.
           </p>
           <p className="home-lead-follow">
-            Traceweave is an open set of rules for doing this, with free tools.
+            Traceweave is an open specification with free tools.
             It works on source code and plain-text writing. By default
             everything runs on your own machine, so your work is not uploaded.
           </p>
           <div className="home-actions">
             <a
-              href="https://shelf.traceweave.org"
+              href="https://shelf.traceweave.org#compare"
               className="btn btn-primary"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Open Shelf
+              Compare in Shelf
             </a>
             <Link href="/docs/concepts" className="btn btn-secondary">
               Start here
@@ -93,30 +93,29 @@ export default function HomePage() {
         <div className="panel-card">
           <ol>
             <li>
-              <strong>Open Shelf in your browser.</strong>{" "}
+              <strong>Choose two samples.</strong>{" "}
               <a
-                href="https://shelf.traceweave.org"
+                href="https://shelf.traceweave.org#compare"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Traceweave Shelf
+                Compare in Shelf
               </a>{" "}
-              is free and needs no account. Your files stay on your device.
+              runs in your browser without an account.
             </li>
             <li>
-              <strong>Register a work.</strong> Shelf makes a signed record that
-              names your exact file. Later, anyone with the record can check that
-              a file is the one you signed.
+              <strong>Paste both passages.</strong> Use plain text or code in
+              the same language. You supply both samples. Traceweave does
+              not search the web.
             </li>
             <li>
-              <strong>Compare it with a file you think reused it.</strong> You
-              see the passages the two share, and exactly where they sit in each
-              file. Traceweave does not search the web for copies; you bring the
-              file you want to check.
+              <strong>Review the matches.</strong> Read each passage in
+              context. A report can reveal file digests and locations even
+              though it contains no source text.
             </li>
             <li>
-              <strong>Share the result.</strong> Anyone with the same inputs can
-              re-run the comparison and get the same report.
+              <strong>Register a file if needed.</strong> A signed record
+              names its exact bytes. You can compare without registering.
             </li>
           </ol>
         </div>
@@ -133,17 +132,14 @@ export default function HomePage() {
       <section className="home-section" aria-labelledby="goal-heading">
         <h2 id="goal-heading">The goal</h2>
         <p>
-          When something you made shows up somewhere else, you should be able
-          to check it yourself. You should be able to show exactly which parts
-          match. And you should be able to hand that result to someone else,
-          who can re-run it and get the same answer. None of this should need
-          a third-party service. Traceweave is an open, non-commercial
-          specification (a public, written set of rules) for doing that.
+          Traceweave is an open, non-commercial specification. It lets you
+          compare your work locally and gives another reader a way to check
+          the result with the same inputs.
         </p>
         <p>
-          It keeps three questions apart: which exact file a record describes,
-          whether another file contains similar material, and what evidence
-          supports that link. Details are in the specification on GitHub (
+          A signed record identifies a file. A comparison locates shared
+          material. Each check stands on its own. See the specification on
+          GitHub (
           <a
             href={`${SPEC_BASE}/README.md`}
             target="_blank"
@@ -166,13 +162,13 @@ export default function HomePage() {
       <section className="home-section" aria-labelledby="flow-heading">
         <h2 id="flow-heading">How matching works</h2>
         <p>
-          Traceweave turns your files into fingerprints: short codes worked
-          out from small runs of words or code. It keeps them in a private
-          catalogue that holds none of your actual content. Comparing two
-          catalogues gives a report of where they match. The diagram shows the
-          technical steps; the{" "}
-          <Link href="/docs/how-it-works">worked example</Link> walks through
-          them.
+          Traceweave turns short runs of words or code into fingerprints.
+          A private catalogue stores the fingerprints and their positions.
+          Compare two catalogues to see where they overlap. Follow the{" "}
+          <Link href="/docs/how-it-works#worked-comparison-example-go-function-in-host">
+            worked example
+          </Link>{" "}
+          to read a report.
         </p>
         <FlowDiagram />
       </section>
@@ -206,12 +202,11 @@ export default function HomePage() {
                 appears everywhere) can be left out.
               </li>
               <li>
-                <strong>Results anyone can re-run:</strong> the same inputs
-                and settings always give an identical report, with a plain
-                outcome: <code>match</code>, <code>no-match</code>,{" "}
+                <strong>Replay a report.</strong> The same catalogues and
+                settings reproduce the report body. Outcomes include <code>match</code>, <code>no-match</code>,{" "}
                 <code>abstain</code> or <code>rejected</code>. Two separately
                 written implementations, in Go and Rust, give exactly the same
-                results on the published tests; they are not yet public.
+                results on the published tests. The command-line tools are not yet public.
               </li>
               <li>
                 <strong>Optional signed records:</strong> you can sign a
@@ -260,14 +255,14 @@ export default function HomePage() {
                 can hide a copy.
               </li>
               <li>
-                <strong>A signature is not a similarity claim:</strong> a valid
-                signature shows which key signed an exact file. It does not show
-                how two works relate, who made them, or when.
+                <strong>Check the signing key.</strong> A signature identifies
+                the key that signed a statement about a file. It cannot tell
+                you how two works relate, who made them or when.
               </li>
               <li>
-                <strong>Experimental:</strong> Traceweave is a draft, not a
-                standard or production software, and no detection or
-                false-alarm rate has been measured yet.
+                <strong>Experimental draft.</strong> The Go and Rust study
+                tested a limited set of projects. Traceweave claims no general
+                detection or false-alarm rate.
               </li>
               <li>
                 <strong>Keep catalogues private:</strong> they hold none of
@@ -303,7 +298,8 @@ export default function HomePage() {
           </ul>
         </div>
         <p>
-          What is planned is on the <Link href="/docs/roadmap">roadmap</Link>.
+          See the <Link href="/docs/roadmap">roadmap</Link> for supported
+          files, study limits and planned work.
         </p>
       </section>
 
@@ -327,7 +323,7 @@ export default function HomePage() {
           <Link href="/docs/profiles" className="nav-card">
             <span className="nav-card-title">Profiles</span>
             <span className="nav-card-desc">
-              Go, Rust, TypeScript and JavaScript, Python, and plain text.
+              Supported file types, settings and test cases for each profile.
             </span>
           </Link>
           <Link href="/docs/research" className="nav-card">

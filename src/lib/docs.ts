@@ -243,7 +243,7 @@ export function getSearchIndex(): SearchEntry[] {
         "What you get, and what it does not claim",
         "Grounded in research",
       ],
-      body: "Check whether your work was reused, and get evidence anyone can verify. Traceweave is an open set of rules for doing this, with free tools. It works on source code and plain-text writing. By default everything runs on your own machine, so your work is not uploaded. Open Shelf in your browser, register a work, then compare it with a file you think reused it. Traceweave is experimental: a draft, not a standard or production software, and no detection or false-alarm rate has been measured yet. A match is not a verdict on ownership, authorship, copying or permission.",
+      body: "Check whether your work was reused, and get evidence anyone can verify. Traceweave is an open specification with free tools. It works on source code and plain-text writing. By default everything runs on your own machine, so your work is not uploaded. Open Compare in Shelf and paste two samples. Registration is optional. A held-out study tested Go and Rust. For TypeScript, JavaScript and Python, Traceweave is experimental: a draft, not a standard or production software, and no detection or false-alarm rate has been measured yet. A match is not a verdict on ownership, authorship, copying or permission.",
     },
   ];
 

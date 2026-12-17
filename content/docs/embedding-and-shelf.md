@@ -1,26 +1,26 @@
 ---
-title: Embedding & Shelf compatibility checklist
+title: Shelf guide and card compatibility
 description: What you can do with Traceweave Shelf, how to share a record as a card or text reference, and what signing and verification do and do not show.
 section: Specification
-status: Interactive prototype (shelf.traceweave.org live · traceweave-registration-draft-5)
+status: Experimental browser tool
 ---
 
-[Traceweave Shelf](https://shelf.traceweave.org) is a free tool that runs in your browser. It needs no account, and your files stay on your device. This guide explains what you can do with it, how to share a record on a website or in print, and what each result does and does not show.
+[Compare two samples in Shelf](https://shelf.traceweave.org#compare) or verify a signed record. Both checks run in your browser without an account. Registration is optional.
 
 ## What you can do with Shelf
 
-1. **Register a work.** Pick a file or paste text. Shelf signs a record of its exact bytes, using a key that lives only in your browser. Back up that key, because Shelf keeps no copy anywhere else.
-2. **Verify a record.** Open a record, yours or someone else's, and check its signature. Shelf also shows whether you trust the key that signed it. You can add the original file to check that it is byte for byte the one named.
-3. **Compare text or code.** Paste two texts, or two pieces of code, to see the passages they share. **Fingerprint** turns files into a catalogue (a private store of fingerprints) that you can compare later.
-4. **See how matching works.** A page of worked examples shows misses as plainly as matches.
-5. **Share a card.** Export a card or a short text reference (it starts with `tw1-`) to show on a website, in a README or in print. A card shows a claim; it is not a verification. To let readers check it, share the record file too.
+1. **Compare text or code.** Paste two samples in the same [supported language](/docs/profiles) and inspect any matching passages. You supply both inputs.
+2. **Explore a result.** [Read a worked example](/docs/how-it-works#worked-comparison-example-go-function-in-host) or open How matching works in Shelf to see both matches and misses.
+3. **Replay a report.** Fingerprint files to create private catalogues. Under Advanced, use Catalogue comparison to make a report or Replay report to check one with the same catalogues and settings. [Review what sharing reveals](/docs/limits-and-threat-model#privacy-limits-of-catalogues-and-reports).
+4. **Register or verify a file.** Pick a file or paste text to sign a record of its exact bytes. Back up your browser key privately. To verify a record, check its signature and whether you trust the key. Supply the file to check its bytes.
+5. **Share a card.** Export a card or a short text reference (it starts with `tw1-`) to show on a website, in a README or in print. A card displays a claim. Readers need the record file to verify it.
 
-A signed record shows which key signed an exact file. On its own, it does not show who made the work or when. A comparison shows shared passages; it is not a verdict on ownership or copying.
+A signature identifies the key that signed a statement about the file. It cannot tell you who created the work or when. A comparison shows shared passages without deciding ownership or copying.
 
 > [!NOTE]
-> **Status:** [**Traceweave Shelf**](https://shelf.traceweave.org) is live as an experimental browser tool. Registration follows the normative [spec/registration-record.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/registration-record.md) (`traceweave-registration-draft-5`, with §4.7 optional self-declared AI use and §9.1 frozen `tw1-` text reference), and verification runs offline in the browser on a pure-Rust WebAssembly build of the engine that makes no network calls. Shelf is not a hosted signing, witness or external time-stamping service.
+> Shelf creates signed records without external timestamps. Verification runs locally in the browser. Obtaining outside time evidence contacts other services. See the [registration rules](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/registration-record.md) for `traceweave-registration-draft-5`, optional self-declared AI use (§4.7) and the `tw1-` reference (§9.1).
 
-The rest of this page is a technical checklist: where cards can be embedded, which content types each feature supports, and what a card shows. Release and review notes for Shelf are at the end.
+See [release and review notes](#release-and-review-notes) for the scope of earlier checks.
 
 ## Where you can embed Traceweave Shelf cards
 
@@ -48,11 +48,11 @@ Traceweave separates **signed registration** (which operates on raw file bytes o
 
 | Content type | Signed registration (time evidence optional) | Reuse fingerprinting profile | Embedded marks (finding aid only) |
 | --- | --- | --- | --- |
-| **Source code — Go & Rust** | **Yes** (any file bytes) | **Implemented in Rust & Go** (`go-tokens`, `rust2024-tokens`; all M1/M2 core gates met; no held-out evaluation result yet) | **Not supported** — syntax carriers reset 55/55 under cheap normalization ([SYN.1–SYN.5](/docs/research/synthetic-carriers), [Code watermarking review](/docs/research/lane-06-code-carriers)) |
-| **Source code — TypeScript / JS** | **Yes** (any file bytes) | **Implemented in Rust & Go** (`ts-tokens`, `TS.3` met at `8011b6d`; `tsx-tokens` deferred) | **Not supported** (erased by normalization) |
+| **Go and Rust** | **Yes** (any file bytes) | **Implemented in Rust & Go** (`go-tokens`, `rust2024-tokens`). See the [held-out evaluation](/docs/research/evaluation-protocol). | **Not supported.** Normalization reset 55/55 syntax carriers per language ([SYN.1–SYN.5](/docs/research/synthetic-carriers), [Code watermarking review](/docs/research/lane-06-code-carriers)) |
+| **TypeScript, JavaScript, JSX and TSX** | **Yes** (any file bytes) | **TypeScript** uses `ts-tokens`. The [separate `tsx-tokens` rules](/docs/profiles) for JavaScript, JSX and TSX are frozen. Implementations are unreleased. | **Not supported** (erased by normalization) |
 | **Source code — Python** | **Yes** (any file bytes) | **Implemented in Rust & Go** (`py-tokens`, `PY.1`–`PY.3` met: promoted to [profiles/python.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/profiles/python.md), 0 divergences at `b5d981c`; `PY.4` open) | **Not supported** (erased by normalization) |
 | **Essays & plain text** | **Yes** (any file bytes) | **Implemented in Rust & Go** (`text-plain`, `TXT.3` & `TXT.7` met; Stage-1 prose eval `TXT.4`/`e-txt-1` closed as `negative-result` on repeated-structure prose; `text-markdown` draft) | **Not supported** (`TXT.8` `negative-result` for Unicode carriers) — Unicode homoglyph & zero-width marks are erased by canonical folding ([Text profile evidence](/docs/research/lane-09-text-profile), [txt8-unicode-mark-review.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/reviews/txt8-unicode-mark-review.md)) |
-| **Still images** | **Yes** (any file bytes) | **Synthetic contract checked** (PDQ + ISCC in `e-img-f-2`, `IMGF.2`–`IMGF.4` met; C++ & real-image checks open; [Image fingerprint run](/docs/research/image-fingerprint-study)) | **Finding aid only** — PixelSeal & TrustMark-Q measured in [e-img-m-2](/docs/research/image-mark-study) (`IMG.0`–`IMG.4` met; `IMG.5` met through reviewed draft schema accommodation only, without normative promotion; finding-aid schema & fixtures with `provesOrigin: false` + optional `tw1-` link); marks transfer 100/100 without the key, so pair with a signed registration + optional C2PA link |
+| **Still images** | **Yes** (any file bytes) | **Research only.** [Synthetic tests](/docs/research/image-fingerprint-study) checked PDQ and ISCC. PDQ implementations agreed on one host under specific build settings. No natural-image rate is established. | **Finding aid only.** [PixelSeal and TrustMark-Q marks](/docs/research/image-mark-study) transferred without the key in 100/100 cases per scheme. The draft schema uses `provesOrigin: false` and an optional `tw1-` link. |
 | **Audio & video** | **Yes** (any file bytes + optional C2PA `org.traceweave.registration-link`) | **Not available** (research only: [audio & video scoping note](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/15-audio-video-scoping.md)) ¹ | **Finding aid only (not implemented)** — audio/video watermark candidates surveyed in [Cross-media architecture review](/docs/research/lane-08-cross-media) and [audio & video scoping note](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/15-audio-video-scoping.md); any future record follows the `IMG.5` finding-aid boundary |
 | **PDFs, documents, datasets & archives** | **Yes** (any file bytes) | **Not available** (you can extract the text and use `text-plain` where that makes sense) ¹ | **Not supported** |
 
@@ -61,7 +61,7 @@ Traceweave separates **signed registration** (which operates on raw file bytes o
 ### Quick summary by mechanism
 
 1. **Signed registration (works on any file):** binds exact SHA-256 subject digests and a salted possession digest (`sha256-salted-possession-v1`) inside a DSSE-signed in-toto statement (`traceweave-registration-draft-5`). Shelf creates signed-only records without external time evidence. A time bound requires separately supplied evidence that verifies under the reader's policy; the specification recommends two unrelated RFC 3161 TSAs + OpenTimestamps, quorum 2. Signing alone does not establish that bound. The byte-based registration format applies to source code, essays, still images, audio, video, PDFs, datasets, and archives.
-2. **Reuse fingerprinting profiles:** find shared fragments locally without uploading your work. Go (`go-tokens`), Rust (`rust2024-tokens`), TypeScript/JS (`ts-tokens`), Python (`py-tokens`), and plain text (`text-plain`, with Stage 1 prose eval `TXT.4` recorded as `negative-result` on repeated-structure prose) are implemented in both independent Rust and Go CLIs. Still images (PDQ/ISCC) have completed checks on synthetic images only.
+2. **Fingerprinting** compares supported code and plain text locally. The [profiles](/docs/profiles) explain how each language works and why the first edited-prose study recorded a negative result.
 3. **Embedded marks (finding aid only):** only still-image marks (PixelSeal, TrustMark-Q) have been measured positively as a finding aid (`e-img-m-2`), and because reviewed encoders/decoders are public and unkeyed, a mark is never evidence of origin and should be paired with a signed registration record (and optional C2PA manifest). Embedded marks in source code and plain text are not supported because cheap normalization erases them.
 
 ## What a signed Shelf card shows — and what it does not show
