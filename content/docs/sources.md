@@ -1,20 +1,20 @@
 ---
 title: Source index
-description: Complete list of every file in the public Traceweave specification repository (branch roadmap-v2) that this documentation site draws from.
+description: Public specification files behind the guides, examples and research summaries.
 section: Project
-status: Verified against traceweave-spec branch roadmap-v2
+status: Public specification, roadmap-v2 branch
 ---
 
-Every factual statement, number, gate count, test-vector example, and research summary on this site is traced to a public file on the `roadmap-v2` branch of [traceweave-spec](https://github.com/connorburgess/traceweave-spec). Our build-time content check fails if any page cites a file path that does not exist on `roadmap-v2` or omits a cited file from this index.
+Use this index to trace a claim to [the public specification](https://github.com/connorburgess/traceweave-spec/tree/roadmap-v2). The local content check compares cited file paths with a saved manifest and this index. With a specification checkout, it also checks that the files exist. Readers can [run the checks](/docs/contributing#checking-the-specification-repository-locally) for the specification itself.
 
 ## Top-level repository documents
 
 | File | Role on this site |
 | --- | --- |
-| [README.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/README.md) | Experimental status (`0.1.0-draft.1`), three separated questions, validation commands, scope |
-| [ROADMAP.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/ROADMAP.md) | Gate definitions, exact progress counts (34/47 core, all 6/6 M4 met; 31/55 later met, 2 negative-result `TXT.4`/`TXT.8`, 22 open), M0–M5 & later-profile gate tables (`M4.1`–`M4.6`, `TS.3`, `PY.1`–`PY.3`, `TXT.3`, `TXT.4`, `TXT.7`, `TXT.8`, `RES.1`, `C2PA.3`, `IMG.5`, `SK.1`–`SK.5`, `WEB.0`–`WEB.6`), 2026-11-23/24/25/26 decisions and scoped M5/profile closures, implementation track status (`12cf016`, `8011b6d`, `a6066d3`, `b5d981c`, `c3c17a8`, `51f29d7`, `5b9a881`) |
+| [README.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/README.md) | Supported files, published evaluation summary and validation commands |
+| [ROADMAP.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/ROADMAP.md) | Evidence, decisions and current status for each milestone and profile |
 | [docs/decisions/code-embedding-decision.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/docs/decisions/code-embedding-decision.md) | Owner decision closing `M2E.0`: source-code embedding omitted from the next release; `M2E.1`–`M2E.7` deferred; still-image finding-aid research separate |
-| [research/work-queue.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/work-queue.md) | Current execution/acquisition holds and deferrals; historical review and acquisition approval do not lift the M3 HOLD |
+| [research/work-queue.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/work-queue.md) | Research sequence, prerequisites and outstanding decisions |
 | [CONTRIBUTING.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/CONTRIBUTING.md) | Contribution rules, CI workflow scope, and validation boundaries |
 | [SECURITY.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/SECURITY.md) | Private-evidence boundaries, hostile-input parsing rules, disclosure guidance |
 | [LICENSE.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/LICENSE.md) | CC BY 4.0 / Apache-2.0 / Unicode License v3 split and attribution wording |
@@ -42,7 +42,7 @@ Every factual statement, number, gate count, test-vector example, and research s
 | --- | --- |
 | [profiles/README.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/profiles/README.md) | Overview of profile statuses across code, TypeScript, Python, text, image, audio, and binary |
 | [profiles/code.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/profiles/code.md) | Code profile scope, containment vs Jaccard rationale, pointer to `go-tokens` and `rust2024-tokens`, and M1.1 registration item map |
-| [profiles/typescript.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/profiles/typescript.md) | `ts-tokens` (`draft-2`, frozen stage 1) and `tsx-tokens` (deferred draft), `;` normalized exclusion, `exprEnd` regex/division rules |
+| [profiles/typescript.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/profiles/typescript.md) | Frozen `ts-tokens` (`draft-2`) and `tsx-tokens` (`draft-3`) rules, file selection and lexical limits |
 | [profiles/python.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/profiles/python.md) | Promoted normative Python extraction profile (`py-tokens` `draft-1`, closing `PY.1`) |
 | [profiles/text.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/profiles/text.md) | `text-plain` (`draft-1`, frozen stage 1) and `text-markdown` (`draft-2`, draft), Unicode 17.0.0 fold & UTS #39 skeleton channels |
 
@@ -145,7 +145,7 @@ Every factual statement, number, gate count, test-vector example, and research s
 | [docs/release/conformance-matrix.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/docs/release/conformance-matrix.md) | Feature-specific recorded, sampled and unverified implementation evidence; no blanket conformance or Shelf certification |
 | [research/reviews/m5-gate-closure-07c98ca.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/reviews/m5-gate-closure-07c98ca.md) | Scoped non-author closure of M5.1, M5.2, M5.4 and M5.5 |
 | [research/reviews/m5-3-gate-closure-24bb4b8.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/reviews/m5-3-gate-closure-24bb4b8.md) | Independent exact-recipe closure of M5.3; no release approval |
-| [research/reviews/img-ts-txt-five-gate-closure-73b6d5c.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/reviews/img-ts-txt-five-gate-closure-73b6d5c.md) | Scoped IMG.5, TS.1–TS.2 and TXT.1–TXT.2 closures; TSX/Markdown remain deferred |
+| [research/reviews/img-ts-txt-five-gate-closure-73b6d5c.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/reviews/img-ts-txt-five-gate-closure-73b6d5c.md) | Scope of the original IMG.5, TS.1, TS.2, TXT.1 and TXT.2 reviews |
 | [research/drafts/extraction-profile-image-draft3.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/drafts/extraction-profile-image-draft3.md) | Research-only explicit ISCC normalization arithmetic; historical draft-2 configuration unchanged |
 | [research/reviews/imgf1-gate-closure-db2848c.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/reviews/imgf1-gate-closure-db2848c.md) | Scoped IMGF.1 research specification closure with provenance, finite-input and single-host limits |
 

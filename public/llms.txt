@@ -1,6 +1,6 @@
 # Traceweave documentation
 
-> Check whether your work was reused, and get evidence anyone can verify. Traceweave is an open set of rules for doing this, with free tools. It works on source code and plain-text writing. Traceweave is a draft, not a standard or production software, and no detection or false-alarm rate has been measured yet.
+> Traceweave is an open, experimental specification for comparing code and plain text locally. A match cannot establish ownership, authorship, copying or permission. The Go and Rust evaluation covers specific projects and settings. No general detection or false-alarm rate is claimed.
 
 ## Overview
 
@@ -12,7 +12,7 @@
 
 - [Profiles](https://docs.traceweave.org/docs/profiles)
 - [Evidence & provenance](https://docs.traceweave.org/docs/evidence-and-provenance)
-- [Embedding & Shelf checklist](https://docs.traceweave.org/docs/embedding-and-shelf)
+- [Shelf guide and cards](https://docs.traceweave.org/docs/embedding-and-shelf)
 - [Limits & threat model](https://docs.traceweave.org/docs/limits-and-threat-model)
 
 ## Research & experiments

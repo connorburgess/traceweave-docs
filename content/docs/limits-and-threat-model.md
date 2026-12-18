@@ -68,6 +68,6 @@ Across source code, existing prose, and still images, every reviewed or tested e
 From [docs/use-cases.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/docs/use-cases.md) and [spec/threat-model.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/threat-model.md):
 
 - **Does not lock content:** Traceweave produces checkable facts about your work; it does not lock content or alter runtime behavior.
-- **No hidden mechanisms:** no planted defects, callbacks, telemetry, network calls at runtime, or behavior changes are part of the design.
-- **What a report shows:** Traceweave reports observable digests, fingerprint matches, and signature checks. It does not make the call on ownership, authorship, permission, or model-training membership; what you do with a report is up to you.
-- **Unmeasured accuracy:** the M3 evaluation has not been run yet, so no precision, recall, or false-alarm rate is claimed.
+- **Local checks.** Fingerprinting and comparison require no uploads, callbacks or changes to the original file. Requesting [external time evidence](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/README.md#your-data-stays-with-you) contacts outside services.
+- **Report scope.** A report lists digests, fingerprint matches and locations. [Signature checks](/docs/evidence-and-provenance) are separate. Neither establishes ownership, authorship, permission or whether a model trained on the work.
+- **Accuracy varies.** The [Go and Rust study](/docs/research/evaluation-protocol) tested held-out projects and mechanically edited fragments. It does not establish a general precision, recall or false-alarm rate.

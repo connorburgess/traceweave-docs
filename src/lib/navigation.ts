@@ -45,7 +45,7 @@ export const NAV_SECTIONS: NavSection[] = [
         section: "Specification",
       },
       {
-        title: "Embedding & Shelf checklist",
+        title: "Shelf guide and cards",
         href: "/docs/embedding-and-shelf",
         slug: "embedding-and-shelf",
         section: "Specification",

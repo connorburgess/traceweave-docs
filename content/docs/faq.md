@@ -18,11 +18,11 @@ Each check is reported on its own: whether the file is the exact one named, whet
 No. A match is a lead for human review, not a verdict on ownership, authorship, copying or permission ([README.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/README.md)). What you do with the evidence is up to you.
 
 - **A fingerprint match** shows that two files share runs of words or code under specific settings. Common phrases, shared libraries, separate implementations of the same specification, or older copies can also match. A match does not show which copy came first.
-- **A signature or registration** shows which key signed an exact file. Anyone who gets a copy can register it, so first to register is not first to create. Only valid time evidence, which you choose to accept, shows that the file existed before a certain time.
+- **A signature on a registration** identifies the key that signed a statement about an exact file. Anyone who gets a copy can register it, so first to register is not first to create. Only valid time evidence, which you choose to accept, shows that the file existed before a certain time.
 
 ## What kinds of work does it cover?
 
-Source code in Go, Rust, TypeScript, JavaScript and Python, and plain-text writing. Each has a fixed set of rules, called a profile, with published tests worked out by hand. Two separately written implementations, in Go and Rust, give exactly the same results on those tests ([README.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/README.md)). Those implementations are not yet public. See [Profiles](/docs/profiles).
+Compare Go, Rust, TypeScript (`.ts`, `.mts`, `.cts`), Python or plain text. JavaScript, JSX and TSX have [separate rules](/docs/profiles) and [unreleased implementations](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/README.md#what-works-today). You can register the exact bytes of any file.
 
 ## Is it ready to rely on?
 
@@ -30,9 +30,9 @@ Not yet. Traceweave is experimental: a draft, not a standard or production softw
 
 ## What is the accuracy or false-alarm rate?
 
-Not measured yet, so none is claimed. How well matching survives edits such as reformatting or renaming has not yet been tested on real-world data set aside for that test ([README.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/README.md)).
+Traceweave claims no general rate. A [held-out evaluation](/docs/research/evaluation-protocol) tested Go and Rust projects kept separate from tuning. Short fragments and renamed code were harder to detect. The [published summary](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/README.md#what-has-been-measured) explains the limits for other languages and plain text.
 
-The current settings, such as `k = 5, w = 4` for code and `k = 8, w = 8` for prose, are experimental starting values. They have not been calibrated ([spec/extraction.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/extraction.md), [profiles/text.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/profiles/text.md)).
+The example settings of `k = 5, w = 4` for code and `k = 8, w = 8` for prose are experimental starting values ([spec/extraction.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/extraction.md), [profiles/text.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/profiles/text.md)).
 
 ## Does Traceweave hide a watermark in my work?
 
@@ -40,7 +40,7 @@ No. Traceweave compares fingerprints taken from your files and never changes the
 
 ## Does Traceweave upload my work or catalogues?
 
-No. Fingerprinting and comparison run on your own machine, with no sign-up. Nothing requires you to publish who you are, your fingerprints, or that you signed something ([README.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/README.md)). Something leaves your machine only when you choose to share it: a catalogue, a report or a registration you hand to someone. Asking for outside time evidence also contacts outside services.
+Fingerprinting and comparison run locally without an account. You choose whether to share a catalogue, report or registration. [Reports reveal file digests and match locations](/docs/limits-and-threat-model#privacy-limits-of-catalogues-and-reports). Requesting [external time evidence](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/README.md#your-data-stays-with-you) contacts outside services.
 
 Keep catalogues as private as the work itself. A catalogue holds none of your text. But anyone who has it can test guesses against it and confirm whole files, because its codes are not secret-keyed ([spec/catalogue-report.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/catalogue-report.md)). So tools that follow the specification will not save catalogues or reports inside a code repository folder unless you name that folder yourself.
 
@@ -54,13 +54,13 @@ The matching method is winnowing, the same one used by MOSS. JPlag, Dolos and SC
 
 ## Can I try it in the browser?
 
-Yes. [Traceweave Shelf](https://shelf.traceweave.org) is free and needs no account. You can:
+Open [Compare in Shelf](https://shelf.traceweave.org#compare) to try two samples. Shelf is free and needs no account.
 
 - **Register** a file or text: Shelf signs a record of its exact bytes, on your device.
 - **Verify registration:** check a record's signature, and whether you trust the key that signed it.
-- **Compare text:** paste two texts, or two pieces of code, to see the passages they share.
+- **Compare** two samples of code or plain text without registering them.
 - **Fingerprint** files into a catalogue you can compare later.
 - See **How matching works**, a page that shows misses as plainly as matches.
 - Under **Advanced**, run a **Catalogue comparison** or **Replay report**, which re-runs a comparison from catalogues and settings. To check the matched passages themselves, you still need the original files.
 
-Fingerprinting and comparison run in your browser. The engine is the Rust implementation, built to run in the browser (WebAssembly). It is tested to give the same results as the command-line tool, and to make no network requests while fingerprinting and comparing ([ROADMAP.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/ROADMAP.md)). See [Embedding & Shelf](/docs/embedding-and-shelf) for details and limits.
+Fingerprinting and comparison run in your browser. The engine is the Rust implementation, built to run in the browser (WebAssembly). It is tested to give the same results as the command-line tool, and to make no network requests while fingerprinting and comparing ([ROADMAP.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/ROADMAP.md)). See the [Shelf guide](/docs/embedding-and-shelf) for details and limits.

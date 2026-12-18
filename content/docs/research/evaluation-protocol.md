@@ -2,14 +2,14 @@
 title: "Evaluation protocol: Go and Rust fingerprint baseline"
 description: Frozen-before-data design for measuring Traceweave's Go and Rust token-fingerprint baseline on 48 public repositories.
 section: Research & experiments
-status: Frozen before data; no held-out result yet
+status: Results published for Go and Rust only
 ---
 
-This page describes how Traceweave's code matching is being measured on real public code. No final result exists yet.
+The Go and Rust study used 48 public repositories. Half served to choose settings. The other 24 were held back for testing. Short copies and renamed code were harder to find. The [evaluation summary and results report](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/README.md#what-has-been-measured) explain why these results cannot predict how often a match in your project will be a false alarm.
 
-Protocol `m3-eval-draft-10` ([research/drafts/evaluation-protocol.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/drafts/evaluation-protocol.md)) specifies how the first two code profiles will be measured — Go (`go-tokens`) and Rust (`rust2024-tokens`) — on 48 public repositories without tuning on held-out data.
+The [protocol](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/drafts/evaluation-protocol.md) (`m3-eval-draft-10`) fixed the test design for Go (`go-tokens`) and Rust (`rust2024-tokens`) before tuning.
 
-**Status:** the protocol is frozen as `m3-eval-draft-10`, and the evaluation run is in progress. No held-out result exists yet ([ROADMAP.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/ROADMAP.md)). Every parameter in [spec/extraction.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/extraction.md) and [spec/catalogue-report.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/catalogue-report.md) remains experimental.
+The [roadmap](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/ROADMAP.md#m3--measure-usefulness) still lists M3.1 through M3.6 as open. The [extraction](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/extraction.md) and [comparison](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/catalogue-report.md) settings remain experimental.
 
 ## M3.0 false-alarm budget (met, 2026-11-23)
 
@@ -34,4 +34,4 @@ From [research/drafts/evaluation-protocol.md](https://github.com/connorburgess/t
 3. **Batch verification (`m3-eval-draft-8`–`draft-10`):** the 1-in-50 seed-sharing direct check compares exact selected pairs (one `compare` per checked reference file and configuration), held-out caching checks stay unbatched, and pair completeness is required for every batched comparison (negative searches and positive cases alike) with an exact SHA-256 byte form over bytewise-sorted `<reference id> TAB <candidate id> LF` lines.
 4. **Git ancestry verification (`M3.3`):** the commits freezing the protocol digest, split file, and chosen configuration (`freeze.json`) must be verifiable git ancestors (`git merge-base --is-ancestor`) of the first held-out result commit.
 5. **Nine lexical positive transformations:** `verbatim`, `ws`, `comments-strip`, `comments-add`, `fmt` (Rust only; Go `fmt` dropped), `rename`, `reorder`, `split-mix`, and `compound` (lexical only, not compilable copies, and explicitly **not** an adversarial or LLM-rewrite benchmark).
-6. **Operational readiness & independent rerun (`M3.5`):** remaining items before running are completing the reviewer's final pass, free disk (`26 GB` at the default margin or `16 GB` at the minimum), named alarm labellers, and an operator. Reviewer-estimated machine time: pilot `7–12 h`, tuning `12–20 h`, held-out `1.5–17 h` ([ROADMAP.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/ROADMAP.md)). A second person must rerun M3.4 and obtain identical counts.
+6. **Reproduction (`M3.5`).** The automated rerun used the same machine and prebuilt programs and reproduced the result files byte for byte. The [roadmap](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/ROADMAP.md#m3--measure-usefulness) requires a second person to reproduce the counts.

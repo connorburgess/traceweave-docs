@@ -6,9 +6,9 @@ status: Experimental draft (extraction draft-1, catalogue/report draft-2)
 showWinnowingDiagram: true
 ---
 
-This page walks through how Traceweave compares files, step by step, using a real example from the published tests. It is technical; for the ideas in plain words, start with [Start here](/docs/concepts).
+Jump to the [Go comparison](/docs/how-it-works#worked-comparison-example-go-function-in-host) to see how a small function matches inside a larger file. For a first comparison in your browser, [start here](/docs/concepts#what-you-can-do-first).
 
-Traceweave's current token-fingerprint baseline — exercised first through the Go and Rust case-study profiles — runs in three deterministic stages: **extraction**, **catalogue construction**, and **catalogue-only comparison** ([spec/extraction.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/extraction.md), [spec/catalogue-report.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/catalogue-report.md)), emitting deterministic, byte-identical reports. Every step is defined down to exact bytes; two independent implementations (in Rust and Go) serve as evidence that the specification can be implemented independently with byte-identical outputs.
+Traceweave [extracts fingerprints](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/extraction.md), stores them in private catalogues and [compares the catalogues](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/catalogue-report.md). To check for deterministic, byte-identical reports, compare the canonical bodies. Run metadata can differ.
 
 ## Stage 1: Extraction
 
@@ -121,5 +121,5 @@ func sumPositive(values []int) int {
 | `normalized` | `match` | 17 | 1 (`ambiguous: false`) | `[0, 126)` | `[130, 256)` | `17 / 17` | `17 / 42` |
 
 Notice two properties visible directly in the output:
-1. **Spans are lower bounds on copied bytes:** in `exact`, the first selected fingerprint starts at byte 16 (`(`) and the last ends at byte 124, whereas in `normalized` a fingerprint was selected at position 0, covering `[0, 126)` in `sum.go` and `[130, 256)` in `host.go`. Spans are never artificially widened from source text.
+1. **Spans mark the selected evidence.** In `exact`, the first selected fingerprint starts at byte 16 (`(`) and the last ends at byte 124, whereas in `normalized` a fingerprint was selected at position 0, covering `[0, 126)` in `sum.go` and `[130, 256)` in `host.go`. Spans are never artificially widened from source text.
 2. **Containment stays visible inside a larger host:** `14/14` shows every reference fingerprint appeared in `host.go`, while `14/39` reflects the larger host denominator separately (roadmap gate [M2.5](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/ROADMAP.md), met).

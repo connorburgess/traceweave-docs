@@ -5,9 +5,9 @@ section: Specification
 status: Draft profiles (experimental)
 ---
 
-A profile is the set of rules Traceweave uses for one kind of work, such as Python code or plain text. It says how a file is split into words or code tokens, what gets ignored, and which settings are used. This page lists the five profiles available today and gives the technical detail for each.
+Use Go, Rust, TypeScript, Python or plain text for a [first comparison](/docs/embedding-and-shelf). A profile sets the rules for splitting a file into tokens and selecting fingerprints. For TypeScript use `.ts`, `.mts` or `.cts`. JavaScript, JSX and TSX use a separate frozen profile whose implementations are not yet released.
 
-Five profiles are available: Go, Rust, TypeScript and JavaScript, Python, and plain text. Each one is fixed and has published tests worked out by hand. Two separately written implementations, in Go and Rust, give exactly the same results on those tests; the implementations are not yet public ([README.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/README.md)). There is no single similarity threshold that works across profiles, and none of these profiles is a registered standard. One shared evidence format sits underneath all of them ([profiles/README.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/profiles/README.md)). To see which content types support signing and fingerprinting, see the [Shelf guide](/docs/embedding-and-shelf).
+The [independent implementations](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/README.md#what-works-today) in Go and Rust reproduce the published tests for these five profiles byte for byte. Neither command-line tool is public yet. The profiles share an [evidence format](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/profiles/README.md). There is no universal similarity threshold or registered standard.
 
 ## Profile summary
 
@@ -15,7 +15,7 @@ Five profiles are available: Go, Rust, TypeScript and JavaScript, Python, and pl
 | --- | --- | --- | --- | --- | --- |
 | **Go** (`go-tokens`) | `draft-1` | Frozen; verified across two independent implementations | `exact`, `normalized` | `k = 5`, `w = 4`, `maxInputBytes = 1 MiB` | 49 vectors (16 accepted, 33 errors) + 3 limits ([test-vectors/extraction/README.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/test-vectors/extraction/README.md)) |
 | **Rust** (`rust2024-tokens`) | `draft-1` | Frozen; verified across two independent implementations | `exact`, `normalized` | `k = 5`, `w = 4`, `maxInputBytes = 1 MiB` | 118 vectors (42 accepted, 76 errors) + 3 limits ([test-vectors/extraction/README.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/test-vectors/extraction/README.md)) |
-| **TypeScript / JavaScript** (`ts-tokens`) | `draft-2` | Frozen; verified across two independent implementations (132/132 vendored vectors) | `exact`, `normalized` (`;` excluded from normalized) | `k = 5`, `w = 4`, `maxInputBytes = 1 MiB` | 77 vectors + 3 limits ([test-vectors/extraction-typescript/README.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/test-vectors/extraction-typescript/README.md)) |
+| **TypeScript** (`ts-tokens`) | `draft-2` | Frozen and checked in Go and Rust (132/132 vendored vectors) | `exact`, `normalized` (`;` excluded from normalized) | `k = 5`, `w = 4`, `maxInputBytes = 1 MiB` | 77 vectors + 3 limits ([test-vectors/extraction-typescript/README.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/test-vectors/extraction-typescript/README.md)) |
 | **Python** (`py-tokens`) | `draft-1` | Frozen; verified across two independent implementations (107/107 vectors, 0 divergences) | `exact`, `normalized` (`normalizedExclusions` empty; zero-width `newline`, `indent`, `dedent`) | `k = 5`, `w = 4`, `maxInputBytes = 1 MiB` | 107 vectors (68 accepted, 39 errors) + 3 limits + 20 negative configs ([test-vectors/extraction-python/README.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/test-vectors/extraction-python/README.md)) |
 | **Plain text** (`text-plain`) | `draft-1` | Frozen; verified across two independent implementations (154/154 vendored vectors) | `exact`, `folded`, `skeleton` | `k = 8`, `w = 8`, `maxInputBytes = 1 MiB` | 55 vectors + 3 limits + 60 records ([test-vectors/extraction-text/README.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/test-vectors/extraction-text/README.md)) |
 
@@ -43,17 +43,17 @@ Defined in [spec/extraction.md](https://github.com/connorburgess/traceweave-spec
 - **Closed error list (13 + config):** Go's 8 codes plus `isolated-cr`, `reserved-token`, `unbalanced-delimiter`, `non-nfc-identifier`, `malformed-identifier`.
 - **Implementation status:** reproduced byte-for-byte by both independent implementations alongside `go-tokens` ([ROADMAP.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/ROADMAP.md)).
 
-## TypeScript / JavaScript (`ts-tokens` / `draft-2`)
+## TypeScript and JavaScript profiles
 
 Defined in [profiles/typescript.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/profiles/typescript.md) and registered in [spec/catalogue-report.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/catalogue-report.md) §3.6 (amendment A4).
 
-- **Coverage:** `ts-tokens` (`draft-2`) covers `.ts`, `.mts`, `.cts`, and non-JSX `.js`, `.mjs`, `.cjs`. JSX files (`.tsx`, `.jsx`) are not covered.
+- **File selection.** `ts-tokens` (`draft-2`) covers `.ts`, `.mts` and `.cts`. The [frozen `tsx-tokens` profile](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/profiles/typescript.md#20-freeze-record-tsx-tokens-draft-3) takes `.js`, `.mjs`, `.cjs`, `.jsx` and `.tsx`. The profile version is `draft-3`. The document revision is `draft-4`. The [test vectors](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/test-vectors/extraction-typescript/README.md) are published. Implementations are unreleased.
 - **Authority:** ECMAScript 2026 (ECMA-262 17th ed.) with Unicode 17.0.0 `ID_Start`/`ID_Continue` deltas, cross-checked against TypeScript 6.0.3 (`119/119` files, 2,478,321 tokens in TypeScript's `lib/` agreed; [test-vectors/extraction-typescript/README.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/test-vectors/extraction-typescript/README.md)).
 - **Key lexical design choices:**
   - **No automatic semicolon insertion (ASI):** instead, `punct` `;` is kept in `exact` and **excluded from `normalized`** (`normalizedExclusions`), raising semicolon-stripping normalized fingerprint survival from 62.5–67.3% (`draft-1`) to 100% (`draft-2`) on TypeScript's `_tsc.js` ([profiles/typescript.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/profiles/typescript.md)).
   - **Regex vs division:** handled without a parser via an `exprEnd` state flag and delimiter stack, with documented departures (such as regex immediately after a function/class declaration `}`).
   - **File selection exclusions (caller-side):** `.d.ts` declarations, `@generated`/`DO NOT EDIT` files, `.min.js` or lines longer than 4,096 bytes.
-- **Implementation status:** independent Rust and Go implementations match 132/132 vendored `ts-tokens` vectors and 3,684 integrator + 768 reviewer + 102 adversarial differential cases with 0 divergences, and reject `tsx-tokens` as `unsupported-config`.
+- **Implementation checks.** At the [stage-one review](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/ROADMAP.md), the Rust and Go implementations agreed on 132/132 vendored vectors and 3,684 integrator, 768 reviewer and 102 adversarial differential cases. That review covered `ts-tokens` only.
 
 ## Python (`py-tokens` / `draft-1`)
 

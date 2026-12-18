@@ -1,24 +1,24 @@
 ---
 title: Start here & concepts
-description: What you can do first with Traceweave, the key ideas in plain words, and the technical detail and glossary behind them.
+description: Compare two samples, read a report and decide what to share. Includes a glossary of the terms used in the specification.
 section: Overview
 ---
 
-Check whether your work was reused, and get evidence anyone can verify. This page shows what you can do first, then explains the ideas behind Traceweave in plain words. The technical detail comes after.
+Check whether your work was reused, and get evidence anyone can verify. Try two samples in your browser or [follow a published example](/docs/how-it-works#worked-comparison-example-go-function-in-host).
 
-Traceweave is an open specification (a public, written set of rules) with free tools. It works on source code and plain-text writing. By default everything runs on your own machine, so your work is not uploaded.
+Traceweave is an open specification with free tools. It works on source code and plain-text writing. By default everything runs on your own machine, so your work is not uploaded.
 
 > [!NOTE]
-> Traceweave is experimental: a draft, not a standard or production software, and no detection or false-alarm rate has been measured yet. A match is not a verdict on ownership, authorship, copying or permission. What is planned is on the [roadmap](/docs/roadmap).
+> For TypeScript, JavaScript and Python, Traceweave is experimental: a draft, not a standard or production software, and no detection or false-alarm rate has been measured yet. A match is not a verdict on ownership, authorship, copying or permission. The [Go and Rust study](/docs/research/evaluation-protocol) applies only to the projects and settings tested. See the [roadmap](/docs/roadmap) for current work.
 
 ## What you can do first
 
-1. **Open [Traceweave Shelf](https://shelf.traceweave.org).** It is a free tool that runs in your browser and needs no account. Your files stay on your device.
-2. **Register a work.** Shelf makes a signed record that names your exact file. Anyone you give the record to can later check that a file is byte for byte the one you signed.
-3. **Compare.** Compare your work with a file you think reused it. The result shows the passages they share and where each one sits. Traceweave does not search the web for copies; you bring the file you want to check.
-4. **Share or re-check.** Anyone with the same inputs can re-run the comparison and get an identical report.
+1. **Compare two samples.** Open [Compare in Shelf](https://shelf.traceweave.org#compare) and paste two passages of plain text or code in the same [supported language](/docs/profiles). You supply both samples. Shelf needs no account and does not search the web.
+2. **Inspect the matches.** Read the highlighted passages in context. Check how much of the shorter file matches even if the files differ overall.
+3. **Replay a report.** Use the same catalogues and settings to reproduce the report body. To read the passages, you need the original files. [Review what a report reveals](/docs/limits-and-threat-model#privacy-limits-of-catalogues-and-reports) before sharing it.
+4. **Register a file if you need a signed record.** A [registration](/docs/evidence-and-provenance) names exact bytes. You can compare files without signing anything.
 
-The [Shelf guide](/docs/embedding-and-shelf) covers each step and its limits.
+The [Shelf guide](/docs/embedding-and-shelf) explains how to verify a record and share a card.
 
 ## The ideas in plain words
 
@@ -44,7 +44,7 @@ An embedded mark is a hidden signal added to a work before it is shared, such as
 
 | Mechanism | Modifies original content? | What it produces | Status today |
 | --- | --- | --- | --- |
-| **Extracted fingerprint** | No | Winnowed token k-gram hashes with byte spans, stored in a private catalogue | Works end to end for Go, Rust, TypeScript and JavaScript, Python, and plain text, with two independent implementations (Go and Rust, not yet public) agreeing on the published test vectors; try it in [Traceweave Shelf](https://shelf.traceweave.org) |
+| **Extracted fingerprint** | No | Winnowed token k-gram hashes with byte spans, stored in a private catalogue | Compare Go, Rust, TypeScript, Python or plain text in [Shelf](https://shelf.traceweave.org). See [Profiles](/docs/profiles) for file extensions and release status. |
 | **Embedded mark** | Yes (before distribution) | Deliberately inserted state or payload recovered later from a candidate artifact | Not used. Marks tested in source code and Unicode marks in prose did not survive cheap normalization, and image watermarks could be copied onto other images without the key ([Research & experiments](/docs/research)) |
 | **Provenance record** | No (separate envelope or metadata) | Salted commitment to exact catalogue bytes, optional in-toto/DSSE signature, registration record with optional time evidence, and separate trust/time checks | Specified ([spec/registration-record.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/registration-record.md)) and implemented offline-first in both implementations; register and verify records in [Traceweave Shelf](https://shelf.traceweave.org) |
 
@@ -60,7 +60,7 @@ A catalogue is the private store of your fingerprints. In technical terms, a **c
 
 ## Reports and outcomes
 
-A comparison never looks at your files, only at catalogues. Technically, comparison reads **only** catalogues and a comparison configuration — never source files — and emits a report document (`traceweave-report-draft-2`) split into two parts ([spec/catalogue-report.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/catalogue-report.md)):
+The comparison step reads catalogues and settings. It produces a report (`traceweave-report-draft-2`) with two parts defined in the [report specification](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/catalogue-report.md).
 
 - **`body`:** canonical JSON (RFC 8785 / JCS with sorted keys, no whitespace, no trailing newline). Two runs or two conforming implementations must produce identical bytes and an identical `bodySha256`.
 - **`provenance`:** non-deterministic run metadata (implementation name, version, commit, `specCommit`, `bodySha256`, `comparisonConfigSha256`, optional claimed `generatedAt`), excluded from body-byte equality.
@@ -83,7 +83,7 @@ Traceweave reports two different numbers: how much of one file appears in the ot
 - `containment.candidateInReference`: shared distinct hashes divided by candidate distinct hashes (`|H_R ∩ H_C| / |H_C|`).
 - `similarity.jaccard`: shared distinct hashes divided by the union (`|H_R ∩ H_C| / |H_R ∪ H_C|`).
 
-Separating these prevents a copied function embedded inside a much larger host file from disappearing behind a tiny whole-file denominator. For example, in `go-function-in-host`, `referenceInCandidate` is `14/14` while `jaccard` is `14/39` ([test-vectors/matching/example-report.json](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/test-vectors/matching/example-report.json)). Fractions are raw counts and are never reduced or converted into probabilities.
+Separating these prevents a copied function embedded inside a much larger host file from disappearing behind a large whole-file denominator. For example, in `go-function-in-host`, `referenceInCandidate` is `14/14` while `jaccard` is `14/39` ([test-vectors/matching/example-report.json](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/test-vectors/matching/example-report.json)). Fractions are raw counts and are never reduced or converted into probabilities.
 
 ## Provenance and review packets
 
