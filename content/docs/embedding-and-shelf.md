@@ -98,7 +98,7 @@ The [published registration guide at `65a42206a69f69f66966da8b10ed2456aeae5baa`]
 
 Verification explanations separate accepted format, signature validity, local key trust, optional original-byte checking and external time evidence. A valid signature is not authenticated author identity or proof of creation time. Required limitation notices remain unchanged, with structured outcomes under Technical details and raw outcomes. A wrong optional original can be refused as `subject-mismatch`, with guidance to choose the exact original or clear the optional file; no partial success is invented. The current signed schema has no author field, and neither the display title nor subject/key label supplies one.
 
-These are bounded reviewed UI changes with provider/static publication evidence, not broad runtime, privacy, accessibility or performance certification or renewed historical WEB.5 mapping acceptance. Batch B Stop/receipt behavior remains separate and unimplemented; WEB.6 remains open and M3 held.
+These are bounded reviewed UI changes with provider/static publication evidence, not broad runtime, privacy, accessibility or performance certification or renewed historical WEB.5 mapping acceptance. Batch B Stop/receipt behavior remains separate and unimplemented; WEB.6 remains open.
 
 ### Published Batch A update
 
@@ -108,7 +108,7 @@ Shelf published source `5a9d1688468dfa24a10045aa09f611694f813b20` includes the r
 - Current completed results remain downloadable until a changed selection, new Start, navigation or unmount invalidates their download authority. Already downloaded copies remain unchanged. This concerns F/C/V result lifetime, not a whole-Shelf or cross-tab lock, and does not establish that Cancel stopped an active synchronous engine call.
 - Optional bounded local observation has a null default. It adds no telemetry, persistence or observation-download interface; incomplete samples remain incomplete. Observation and implementation caps do not establish privacy, offline reload, accessibility, performance, memory capacity or WEB.6 certification.
 
-The recorded WEB.3/WEB.4/WEB.5 acceptance remains tied to its historical source and evidence pins; the WEB.5 mapping at `4e092c8` does not automatically certify this release's new UI. Gate counts are unchanged. WEB.6 remains open and M3 held. Registration Batch B is separate and remains unapproved; this update adds no registration, signing, consent, trust or storage behavior.
+The recorded WEB.3/WEB.4/WEB.5 acceptance remains tied to its historical source and evidence pins; the WEB.5 mapping at `4e092c8` does not automatically certify this release's new UI. Gate counts are unchanged. WEB.6 remains open. Registration Batch B is separate and remains unapproved; this update adds no registration, signing, consent, trust or storage behavior.
 
 ## Related pages
 
