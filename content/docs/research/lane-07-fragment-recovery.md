@@ -5,7 +5,7 @@ section: Research & experiments
 status: Evidence review & report audit (2026-11-22)
 ---
 
-This review examined how partial fragments, insertion/deletion edits, multiple-window search, and mark transplantation behave across formal coding theory and empirical watermarking studies ([research/lanes/07-evidence-review.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/07-evidence-review.md), [research/lanes/07-report-audit.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/07-report-audit.md)).
+This review examined how partial fragments, insertion/deletion edits, multiple-window search, and mark transplantation behave across formal coding theory and empirical watermarking studies ([research/lanes/07-evidence-review.md](https://github.com/connorburgess/traceweave-spec/blob/main/research/lanes/07-evidence-review.md), [research/lanes/07-report-audit.md](https://github.com/connorburgess/traceweave-spec/blob/main/research/lanes/07-report-audit.md)).
 
 ## Primary sources reviewed
 
@@ -20,7 +20,7 @@ This review examined how partial fragments, insertion/deletion edits, multiple-w
 
 ## Five outputs that must stay separate
 
-This review established that any future fragment or mark detector must preserve five distinct outputs and never invent evidence from a reference or ECC decoder ([research/lanes/07-evidence-review.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/07-evidence-review.md)):
+This review established that any future fragment or mark detector must preserve five distinct outputs and never invent evidence from a reference or ECC decoder ([research/lanes/07-evidence-review.md](https://github.com/connorburgess/traceweave-spec/blob/main/research/lanes/07-evidence-review.md)):
 
 1. **Candidate localization:** original UTF-8 byte spans, with duplicate anchors reported as ambiguous rather than picking the first hit that authenticates.
 2. **Observed raw symbols:** only symbols evidenced by candidate bytes; missing sites stay erasures.
@@ -30,7 +30,7 @@ This review established that any future fragment or mark detector must preserve 
 
 ## Audit of the incoming report
 
-The audit ([research/lanes/07-report-audit.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/07-report-audit.md)) **rejected** the report's proposed experiment and schema changes (`VERDICT_AUTHENTIC`, `VERDICT_TRANSPLANT`, `lineage_id`, `instance_relation`):
+The audit ([research/lanes/07-report-audit.md](https://github.com/connorburgess/traceweave-spec/blob/main/research/lanes/07-report-audit.md)) **rejected** the report's proposed experiment and schema changes (`VERDICT_AUTHENTIC`, `VERDICT_TRANSPLANT`, `lineage_id`, `instance_relation`):
 
 - It reused the commutative-pair carrier already rejected in the [code watermarking review](/docs/research/lane-06-code-carriers).
 - It proposed a Merkle root relation channel with a `≥ 0.80` threshold — internally contradictory because a Merkle root is an exact binary commitment where a 50% fragment always fails.

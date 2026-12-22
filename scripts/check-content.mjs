@@ -3,7 +3,7 @@ import path from "node:path";
 
 const ROOT = process.cwd();
 const SPEC_BLOB_PREFIX =
-  "https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/";
+  "https://github.com/connorburgess/traceweave-spec/blob/main/";
 
 const FORBIDDEN_PHRASES = [
   ["proves", "ownership"].join(" "),
@@ -353,7 +353,7 @@ function main() {
           }
           if (!manifestSet.has(specRelPath)) {
             errors.push(
-              `${rel(filePath)}:${lineNum}: cited spec path "${specRelPath}" not found in roadmap-v2 manifest`
+              `${rel(filePath)}:${lineNum}: cited spec path "${specRelPath}" not found in main manifest`
             );
           }
           if (specDir) {

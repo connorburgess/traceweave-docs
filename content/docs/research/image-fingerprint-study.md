@@ -7,11 +7,11 @@ status: Research record (synthetic images only; no natural-image rate claimed)
 
 This page reports an early test of fingerprinting still images, run on generated images only. It is research; Traceweave does not fingerprint images today.
 
-Run `e-img-f-2` exercises Traceweave's draft still-image fingerprint contract (PDQ and ISCC Image-Code v0 side by side) across 200 procedurally generated synthetic images and 12 deterministic edits ([RESULTS.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/experiments/image-fingerprint/results/e-img-f-2/RESULTS.md)). Scope: this is a contract-and-record check with fixed experimental thresholds (`T_pdq = 31`, `T_iscc = 7`) and no pass line; it does not measure false-match rates or performance on real photographs.
+Run `e-img-f-2` exercises Traceweave's draft still-image fingerprint contract (PDQ and ISCC Image-Code v0 side by side) across 200 procedurally generated synthetic images and 12 deterministic edits ([RESULTS.md](https://github.com/connorburgess/traceweave-spec/blob/main/research/experiments/image-fingerprint/results/e-img-f-2/RESULTS.md)). Scope: this is a contract-and-record check with fixed experimental thresholds (`T_pdq = 31`, `T_iscc = 7`) and no pass line; it does not measure false-match rates or performance on real photographs.
 
 ## Setup and validity conditions
 
-Executed once as frozen (`e-img-f-2`, protocol digest `44a67a14c6e4c3028bd20a093896390c308a89cf92fc2d521c788346ad6b90c4`, frozen commit `6f39e50`) under OS network denial (`sandbox-exec` deny-network with bind/connect probe refused first), in two full independent runs on macOS arm64 / CPython 3.14.6, then independently rechecked ([research/experiments/image-fingerprint/results/e-img-f-2/RESULTS.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/experiments/image-fingerprint/results/e-img-f-2/RESULTS.md), [research/reviews/image-profile-protocol-review.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/reviews/image-profile-protocol-review.md)).
+Executed once as frozen (`e-img-f-2`, protocol digest `44a67a14c6e4c3028bd20a093896390c308a89cf92fc2d521c788346ad6b90c4`, frozen commit `6f39e50`) under OS network denial (`sandbox-exec` deny-network with bind/connect probe refused first), in two full independent runs on macOS arm64 / CPython 3.14.6, then independently rechecked ([research/experiments/image-fingerprint/results/e-img-f-2/RESULTS.md](https://github.com/connorburgess/traceweave-spec/blob/main/research/experiments/image-fingerprint/results/e-img-f-2/RESULTS.md), [research/reviews/image-profile-protocol-review.md](https://github.com/connorburgess/traceweave-spec/blob/main/research/reviews/image-profile-protocol-review.md)).
 
 | Condition | Result | Evidence / counts |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ Executed once as frozen (`e-img-f-2`, protocol digest `44a67a14c6e4c3028bd20a093
 
 ## Per-edit counts (no pass line)
 
-Each of the 100 catalogue images received 12 deterministic edits (1,200 positive queries per extractor). Results are reproduced directly from [RESULTS.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/experiments/image-fingerprint/results/e-img-f-2/RESULTS.md).
+Each of the 100 catalogue images received 12 deterministic edits (1,200 positive queries per extractor). Results are reproduced directly from [RESULTS.md](https://github.com/connorburgess/traceweave-spec/blob/main/research/experiments/image-fingerprint/results/e-img-f-2/RESULTS.md).
 
 ### PDQ (256-bit, experimental threshold ≤ 31, abstain quality ≤ 49)
 
@@ -71,5 +71,5 @@ Each of the 100 catalogue images received 12 deterministic edits (1,200 positive
 
 ## What this run does and does not show
 
-- **Demonstrates:** the extraction contract, deterministic two-run reproduction, offline execution, and vendor-vector conformance (`IMGF.2`–`IMGF.4` met). Note that ISCC's 100/100 on the synthetic `screenshot` edit is an artefact of its tolerant border trimmer removing the uniform 40 px grey pad used in the synthetic transform — real screenshot templates in external preprint `X1` dropped both PDQ and ISCC to 0% Recall@1 ([research/lanes/10-report-audit.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/10-report-audit.md)).
-- **Limits.** This run did not establish natural-image false-match rates (`IMGF.6`, owner-gated), cross-host agreement or adversarial evasion resistance. A [separate comparison](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/ROADMAP.md) (`IMGF.5`) found agreement between C++, Rust and Go PDQ outputs on one host with floating-point contraction disabled in C++.
+- **Demonstrates:** the extraction contract, deterministic two-run reproduction, offline execution, and vendor-vector conformance (`IMGF.2`–`IMGF.4` met). Note that ISCC's 100/100 on the synthetic `screenshot` edit is an artefact of its tolerant border trimmer removing the uniform 40 px grey pad used in the synthetic transform — real screenshot templates in external preprint `X1` dropped both PDQ and ISCC to 0% Recall@1 ([research/lanes/10-report-audit.md](https://github.com/connorburgess/traceweave-spec/blob/main/research/lanes/10-report-audit.md)).
+- **Limits.** This run did not establish natural-image false-match rates (`IMGF.6`, owner-gated), cross-host agreement or adversarial evasion resistance. A [separate comparison](https://github.com/connorburgess/traceweave-spec/blob/main/ROADMAP.md) (`IMGF.5`) found agreement between C++, Rust and Go PDQ outputs on one host with floating-point contraction disabled in C++.

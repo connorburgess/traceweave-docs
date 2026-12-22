@@ -8,11 +8,11 @@ showWinnowingDiagram: true
 
 Jump to the [Go comparison](/docs/how-it-works#worked-comparison-example-go-function-in-host) to see how a small function matches inside a larger file. For a first comparison in your browser, [start here](/docs/concepts#what-you-can-do-first).
 
-Traceweave [extracts fingerprints](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/extraction.md), stores them in private catalogues and [compares the catalogues](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/catalogue-report.md). To check for deterministic, byte-identical reports, compare the canonical bodies. Run metadata can differ.
+Traceweave [extracts fingerprints](https://github.com/connorburgess/traceweave-spec/blob/main/spec/extraction.md), stores them in private catalogues and [compares the catalogues](https://github.com/connorburgess/traceweave-spec/blob/main/spec/catalogue-report.md). To check for deterministic, byte-identical reports, compare the canonical bodies. Run metadata can differ.
 
 ## Stage 1: Extraction
 
-Extraction maps `exact configuration bytes + input bytes` to either an `ok` result, an `insufficient-tokens` abstention (fewer than `k` tokens), or an explicit `error` from a closed per-profile code list with no silent repair ([spec/extraction.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/extraction.md)).
+Extraction maps `exact configuration bytes + input bytes` to either an `ok` result, an `insufficient-tokens` abstention (fewer than `k` tokens), or an explicit `error` from a closed per-profile code list with no silent repair ([spec/extraction.md](https://github.com/connorburgess/traceweave-spec/blob/main/spec/extraction.md)).
 
 ### Configuration binding and validation order
 
@@ -22,18 +22,18 @@ Every extraction is bound to the exact canonical bytes of its configuration JSON
 {"contract":"traceweave-token-winnow-draft-1","profile":"go-tokens","profileVersion":"draft-1","channels":["exact","normalized"],"k":5,"window":4,"hash":"sha256-first8-u64be","maxInputBytes":1048576}
 ```
 
-Its SHA-256 (`configSha256`) is `dfbc5fe3517e9da65189cf2ef32c4655b5ec662441f2e71f508543a0a5c8f7b2` ([test-vectors/extraction/config-go.json](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/test-vectors/extraction/config-go.json)). Confirmed bounds are `k` in `1..16`, `window` in `1..128`, and `maxInputBytes` in `1..8,388,608` (8 MiB), with O(N) time and working memory required ([spec/extraction.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/extraction.md)).
+Its SHA-256 (`configSha256`) is `dfbc5fe3517e9da65189cf2ef32c4655b5ec662441f2e71f508543a0a5c8f7b2` ([test-vectors/extraction/config-go.json](https://github.com/connorburgess/traceweave-spec/blob/main/test-vectors/extraction/config-go.json)). Confirmed bounds are `k` in `1..16`, `window` in `1..128`, and `maxInputBytes` in `1..8,388,608` (8 MiB), with O(N) time and working memory required ([spec/extraction.md](https://github.com/connorburgess/traceweave-spec/blob/main/spec/extraction.md)).
 
 Checks execute in strict order; the first failure decides the result:
 0. **Configuration** (`unsupported-config`, offset `null`, input unread)
 1. **Size** (`input-too-large`, offset `0`, input SHA-256 and length left `null`)
 2. **UTF-8 encoding** (`invalid-utf8` under Unicode 17.0.0 D92)
 3. **Forbidden code points** (`bom` U+FEFF and `nul` U+0000 for Go/Rust/TS; Rust also forbids `isolated-cr`; plain text accepts BOM and isolated CR)
-4. **Lexical scan** using pinned Unicode 17.0.0 tables ([test-vectors/extraction/unicode-17.0.0-tables.json](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/test-vectors/extraction/unicode-17.0.0-tables.json)) — no parser, type checker, or macro expansion runs.
+4. **Lexical scan** using pinned Unicode 17.0.0 tables ([test-vectors/extraction/unicode-17.0.0-tables.json](https://github.com/connorburgess/traceweave-spec/blob/main/test-vectors/extraction/unicode-17.0.0-tables.json)) — no parser, type checker, or macro expansion runs.
 
 ### Channels, k-grams, and winnowing
 
-For the first two code profiles (Go and Rust), extraction produces two channels over the token stream ([spec/extraction.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/extraction.md)):
+For the first two code profiles (Go and Rust), extraction produces two channels over the token stream ([spec/extraction.md](https://github.com/connorburgess/traceweave-spec/blob/main/spec/extraction.md)):
 - **`exact`:** preserves each token's original bytes (`input[start:end]`), plus Go inserted semicolons with empty span `[e, e)` and value `;`.
 - **`normalized`:** keeps token classes, keywords, punctuation, and Rust `'static`/`'_` lifetimes, while replacing every `ident` and literal value with `""` (not scope-aware).
 
@@ -50,7 +50,7 @@ Over the `m = max(0, n − k + 1)` k-gram hashes, winnowing slides a window of w
 
 ## Worked extraction example (from published test vectors)
 
-From [test-vectors/extraction/go.json](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/test-vectors/extraction/go.json), consider the small vector `go-exact-k`:
+From [test-vectors/extraction/go.json](https://github.com/connorburgess/traceweave-spec/blob/main/test-vectors/extraction/go.json), consider the small vector `go-exact-k`:
 
 ```go
 return x + 1
@@ -68,11 +68,11 @@ With `k = 5, w = 4`:
    - `exact` fingerprint: `abc28a1dff9b3756` at `[0, 12)`
    - `normalized` fingerprint: `6c5bd99b8f724a9c` at `[0, 12)`
 
-For tie-breaking, vector `go-equal-minimum` (`x++\nx++\nx++\nx++\n`, 12 tokens, 8 k-grams) repeats hashes with period 3 (`55e1d04e...`, `d4aafb7b...`, `1d99e08d...`). In the window covering positions 2..5, `1d99e08d...` appears at both 2 and 5; the rightmost-minimum rule selects `5`, yielding `windowSelections: [2, 2, 5, 5, 5]` and retained fingerprints at `[2, 5]` ([test-vectors/extraction/README.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/test-vectors/extraction/README.md)).
+For tie-breaking, vector `go-equal-minimum` (`x++\nx++\nx++\nx++\n`, 12 tokens, 8 k-grams) repeats hashes with period 3 (`55e1d04e...`, `d4aafb7b...`, `1d99e08d...`). In the window covering positions 2..5, `1d99e08d...` appears at both 2 and 5; the rightmost-minimum rule selects `5`, yielding `windowSelections: [2, 2, 5, 5, 5]` and retained fingerprints at `[2, 5]` ([test-vectors/extraction/README.md](https://github.com/connorburgess/traceweave-spec/blob/main/test-vectors/extraction/README.md)).
 
 ## Stage 2: Catalogue construction
 
-A catalogue (`traceweave-catalogue-draft-2`) gathers extraction records produced under **one** extraction configuration, discards tokens, token text, k-gram lists, window selections, and normalized values, sorts artifacts by opaque `id`, and serializes as RFC 8785 canonical JSON with no trailing newline ([spec/catalogue-report.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/catalogue-report.md)).
+A catalogue (`traceweave-catalogue-draft-2`) gathers extraction records produced under **one** extraction configuration, discards tokens, token text, k-gram lists, window selections, and normalized values, sorts artifacts by opaque `id`, and serializes as RFC 8785 canonical JSON with no trailing newline ([spec/catalogue-report.md](https://github.com/connorburgess/traceweave-spec/blob/main/spec/catalogue-report.md)).
 
 Every catalogue records:
 - `catalogueVersion`, `profile` (`{configSha256, id, version}`), and `extractionConfig`
@@ -80,7 +80,7 @@ Every catalogue records:
 
 ## Stage 3: Comparison and deterministic report
 
-Comparison reads only a reference catalogue, a candidate catalogue, an optional suppression (boilerplate) catalogue bound by SHA-256, and the comparison configuration ([spec/catalogue-report.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/catalogue-report.md)). The shipped experimental comparison configuration ([test-vectors/matching/comparison-config.json](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/test-vectors/matching/comparison-config.json), SHA-256 `39345e9c...147333`) is:
+Comparison reads only a reference catalogue, a candidate catalogue, an optional suppression (boilerplate) catalogue bound by SHA-256, and the comparison configuration ([spec/catalogue-report.md](https://github.com/connorburgess/traceweave-spec/blob/main/spec/catalogue-report.md)). The shipped experimental comparison configuration ([test-vectors/matching/comparison-config.json](https://github.com/connorburgess/traceweave-spec/blob/main/test-vectors/matching/comparison-config.json), SHA-256 `39345e9c...147333`) is:
 
 ```json
 {"comparison":"traceweave-seed-merge-draft-2","modes":["exact","normalized"],"minRegionDistinctHashes":2,"mergeGap":4,"maxSeedsPerMode":100000,"maxRegionsPerMode":1000,"suppressionCatalogueSha256":"none"}
@@ -95,7 +95,7 @@ For each `(reference, candidate)` pair and each declared mode:
 
 ## Worked comparison example: `go-function-in-host`
 
-The published example report ([test-vectors/matching/example-report.json](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/test-vectors/matching/example-report.json)) compares two Go inputs from [test-vectors/matching/extraction-go.json](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/test-vectors/matching/extraction-go.json):
+The published example report ([test-vectors/matching/example-report.json](https://github.com/connorburgess/traceweave-spec/blob/main/test-vectors/matching/example-report.json)) compares two Go inputs from [test-vectors/matching/extraction-go.json](https://github.com/connorburgess/traceweave-spec/blob/main/test-vectors/matching/extraction-go.json):
 
 **Reference (`sum.go`, 40 tokens):**
 
@@ -122,4 +122,4 @@ func sumPositive(values []int) int {
 
 Notice two properties visible directly in the output:
 1. **Spans mark the selected evidence.** In `exact`, the first selected fingerprint starts at byte 16 (`(`) and the last ends at byte 124, whereas in `normalized` a fingerprint was selected at position 0, covering `[0, 126)` in `sum.go` and `[130, 256)` in `host.go`. Spans are never artificially widened from source text.
-2. **Containment stays visible inside a larger host:** `14/14` shows every reference fingerprint appeared in `host.go`, while `14/39` reflects the larger host denominator separately (roadmap gate [M2.5](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/ROADMAP.md), met).
+2. **Containment stays visible inside a larger host:** `14/14` shows every reference fingerprint appeared in `host.go`, while `14/39` reflects the larger host denominator separately (roadmap gate [M2.5](https://github.com/connorburgess/traceweave-spec/blob/main/ROADMAP.md), met).

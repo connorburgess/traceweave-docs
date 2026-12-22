@@ -5,11 +5,11 @@ section: Research & experiments
 status: Evidence review & report audit (2026-11-22)
 ---
 
-This review covered prose fingerprinting and embedded text-marking mechanisms across eight primary source families ([research/lanes/09-evidence-review.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/09-evidence-review.md)). It led to the folded-text winnowing profile in [profiles/text.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/profiles/text.md) and found no embedded prose-marking scheme suitable for testing: Unicode homoglyph and zero-width marks are erased by one published deterministic fold, and post-hoc lexical rewriting (AWT) alters the author's wording at ~4 raw bits per 80 words with no licence file.
+This review covered prose fingerprinting and embedded text-marking mechanisms across eight primary source families ([research/lanes/09-evidence-review.md](https://github.com/connorburgess/traceweave-spec/blob/main/research/lanes/09-evidence-review.md)). It led to the folded-text winnowing profile in [profiles/text.md](https://github.com/connorburgess/traceweave-spec/blob/main/profiles/text.md) and found no embedded prose-marking scheme suitable for testing: Unicode homoglyph and zero-width marks are erased by one published deterministic fold, and post-hoc lexical rewriting (AWT) alters the author's wording at ~4 raw bits per 80 words with no licence file.
 
 ## Primary sources evaluated
 
-Eight primary source families were reviewed on 2026-11-22 ([research/lanes/09-evidence-review.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/09-evidence-review.md)):
+Eight primary source families were reviewed on 2026-11-22 ([research/lanes/09-evidence-review.md](https://github.com/connorburgess/traceweave-spec/blob/main/research/lanes/09-evidence-review.md)):
 
 | ID | Source | Key evidence | Decision for Traceweave |
 | --- | --- | --- | --- |
@@ -26,11 +26,11 @@ Eight primary source families were reviewed on 2026-11-22 ([research/lanes/09-ev
 
 The review recommended an **extracted-fingerprint text profile** hosted by the existing winnowing contract — CPU-only, zero model downloads, pinned to Unicode 17.0.0 files by SHA-256, mapping every folded and skeleton token back to its original UTF-8 byte span, and documenting paraphrase, translation, and short passages as expected misses.
 
-That recommendation produced [profiles/text.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/profiles/text.md) (`text-plain` frozen for stage 1 with `k = 8, w = 8`, channels `exact`, `folded`, `skeleton`; `text-markdown` draft-2).
+That recommendation produced [profiles/text.md](https://github.com/connorburgess/traceweave-spec/blob/main/profiles/text.md) (`text-plain` frozen for stage 1 with `k = 8, w = 8`, channels `exact`, `folded`, `skeleton`; `text-markdown` draft-2).
 
 ## Audit of the incoming report
 
-The audit ([research/lanes/09-report-audit.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/09-report-audit.md)) agreed with the report's top-level decision (winnowing baseline, no embedded prose mark) while rejecting its technical reasoning and experiment:
+The audit ([research/lanes/09-report-audit.md](https://github.com/connorburgess/traceweave-spec/blob/main/research/lanes/09-report-audit.md)) agreed with the report's top-level decision (winnowing baseline, no embedded prose mark) while rejecting its technical reasoning and experiment:
 
 - **NFKC correction:** the report claimed NFKC strips zero-width characters (`U+200B`, `U+200C`, `U+200D`, `U+2060`, `U+FEFF`) and homoglyphs to 0% recovery — contradicted by UAX #15 and N §6 (NFKC leaves those characters unchanged and keeps 93% of cross-script pairs). The actual removal is the **canonical fold** (`NFKC + UTS #39 skeleton + delete Default_Ignorable`).
 - **Periodic-insertion evasion correction:** the report claimed inserting one distractor word every `w + k − 2` words removes winnowing. That removes only the formal locality bound; the text extraction review measured **326 of 807** distinct hashes still shared at `k = 8, w = 8`, reaching zero only at one insertion every `k − 1 = 7` tokens.

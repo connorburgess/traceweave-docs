@@ -10,7 +10,7 @@ Check whether your work was reused, and get evidence anyone can verify. Tracewea
 - [Check a signed record](https://docs.traceweave.org/docs/evidence-and-provenance) to see which key signed a statement about a file. Registration is optional. A match cannot establish ownership, authorship, copying or permission. A comparison can miss reuse.
 - [Review what sharing reveals](https://docs.traceweave.org/docs/limits-and-threat-model#privacy-limits-of-catalogues-and-reports). People with a catalogue can test guesses about the text. Reports reveal file digests and match locations. Requesting external time evidence contacts outside services.
 
-Traceweave is an experimental draft. The [profiles](https://docs.traceweave.org/docs/profiles) cover Go, Rust, TypeScript, Python and plain text. JavaScript, JSX and TSX have separate published rules and unreleased tools. The [roadmap](https://docs.traceweave.org/docs/roadmap) distinguishes the published [Go and Rust evaluation](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/README.md#what-has-been-measured) from general accuracy claims. See [ROADMAP.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/ROADMAP.md) for the full plan.
+Traceweave is an experimental draft. The [profiles](https://docs.traceweave.org/docs/profiles) cover Go, Rust, TypeScript, Python and plain text. JavaScript, JSX and TSX have separate published rules and unreleased tools. The [roadmap](https://docs.traceweave.org/docs/roadmap) distinguishes the published [Go and Rust evaluation](https://github.com/connorburgess/traceweave-spec/blob/main/docs/index.md#what-has-been-measured) from general accuracy claims. See [ROADMAP.md](https://github.com/connorburgess/traceweave-spec/blob/main/ROADMAP.md) for the full plan.
 
 ## Local development
 
@@ -30,7 +30,7 @@ npm run check:content
 npm run build
 ```
 
-To verify every cited specification path directly against a local read-only checkout of the published `roadmap-v2` branch of `traceweave-spec`:
+To verify every cited specification path directly against a local read-only checkout of the `main` branch of `traceweave-spec`:
 
 ```sh
 SPEC_CHECKOUT_DIR=/path/to/traceweave-spec npm run check:content
