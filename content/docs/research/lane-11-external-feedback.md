@@ -5,7 +5,7 @@ section: Research & experiments
 status: Report audit (2026-11-23)
 ---
 
-On 2026-11-23, this audit covered two external design critiques of Traceweave (one from Perplexity with 45 listed citations, 23 used; one from Google's research tooling with zero citations) plus a third model's critique of the Google answer ([research/lanes/11-report-audit.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/11-report-audit.md)). Every outside-world claim was checked against immutable primary papers, specifications, and source code commits.
+On 2026-11-23, this audit covered two external design critiques of Traceweave (one from Perplexity with 45 listed citations, 23 used; one from Google's research tooling with zero citations) plus a third model's critique of the Google answer ([research/lanes/11-report-audit.md](https://github.com/connorburgess/traceweave-spec/blob/main/research/lanes/11-report-audit.md)). Every outside-world claim was checked against immutable primary papers, specifications, and source code commits.
 
 ## Top-level audit findings
 
@@ -15,7 +15,7 @@ On 2026-11-23, this audit covered two external design critiques of Traceweave (o
 
 ## Selected claims checked against primary sources
 
-| Claim | Assessment | Primary basis ([research/lanes/11-report-audit.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/11-report-audit.md)) |
+| Claim | Assessment | Primary basis ([research/lanes/11-report-audit.md](https://github.com/connorburgess/traceweave-spec/blob/main/research/lanes/11-report-audit.md)) |
 | --- | --- | --- |
 | "Raise `k` to 15–20 tokens; `k = 5, w = 4` causes rampant false positives" | **Unsupported mandate; testable** | No data offered. Published thresholds differ by unit: JPlag 8 tokens (Go/Rust), Dolos `k = 23` Tree-sitter paren/node tokens (`w = 17`), SCANOSS 30 bytes (`w = 64`). Also ignored that Traceweave requires `minRegionDistinctHashes` distinct non-common hashes on one diagonal. |
 | "One inserted token every `k − 1` tokens breaks every k-gram" | **Supported (arithmetic)** | Period-5 insertion (4 kept, 1 inserted) puts an inserted token inside every 5-token window. |
@@ -28,7 +28,7 @@ On 2026-11-23, this audit covered two external design critiques of Traceweave (o
 
 ## Concrete changes adopted into `m3-eval-draft-5`
 
-Three tuning-stage changes were adopted before the M3 freeze ([research/lanes/11-report-audit.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/11-report-audit.md), [research/drafts/evaluation-protocol.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/drafts/evaluation-protocol.md)):
+Three tuning-stage changes were adopted before the M3 freeze ([research/lanes/11-report-audit.md](https://github.com/connorburgess/traceweave-spec/blob/main/research/lanes/11-report-audit.md), [research/drafts/evaluation-protocol.md](https://github.com/connorburgess/traceweave-spec/blob/main/research/drafts/evaluation-protocol.md)):
 
 1. **Fold-S outcome counts before freeze:** extend the timing pilot on tuning fold S to record outcome counts at `T = none` and `minRegionDistinctHashes = 2` for every `(k, window)` — answering the `k = 5` false-match question directly on tuning data, with a pre-declared rule adding `minRegionDistinctHashes` 8 and 12 if the strictest setting alarms in >50% of fold-S searches.
 2. **Widen tuning grid to `k = 16`:** reaches the extraction contract bound (`192` configurations across 12 `(k, window)` settings), giving minimum match floors up to 21 tokens.

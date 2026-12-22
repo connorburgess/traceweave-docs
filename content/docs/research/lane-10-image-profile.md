@@ -5,7 +5,7 @@ section: Research & experiments
 status: Evidence review & report audit (2026-11-22)
 ---
 
-This review covered eight primary image-fingerprinting, watermarking, attack, and provenance families, then audited an external report bringing in three additional sources (`X1`–`X3`) ([research/lanes/10-evidence-review.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/10-evidence-review.md), [research/lanes/10-report-audit.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/10-report-audit.md)).
+This review covered eight primary image-fingerprinting, watermarking, attack, and provenance families, then audited an external report bringing in three additional sources (`X1`–`X3`) ([research/lanes/10-evidence-review.md](https://github.com/connorburgess/traceweave-spec/blob/main/research/lanes/10-evidence-review.md), [research/lanes/10-report-audit.md](https://github.com/connorburgess/traceweave-spec/blob/main/research/lanes/10-report-audit.md)).
 
 ## Primary families evaluated
 
@@ -22,7 +22,7 @@ This review covered eight primary image-fingerprinting, watermarking, attack, an
 
 ## Four changes from the report audit (`X1`–`X3`)
 
-Auditing the incoming report against the 2026 open-licence soft-bindings benchmark preprint `X1` (Kazempourradi et al., arXiv:2610.04151v1 — an unreplicated vendor preprint by Original Pictures Technologies) and `X3` (Souček et al., *Pixel Seal*, arXiv:2512.16874v1) changed the plan in four concrete ways ([research/lanes/10-evidence-review.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/10-evidence-review.md#after-the-report-audit), [research/lanes/10-report-audit.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/research/lanes/10-report-audit.md)):
+Auditing the incoming report against the 2026 open-licence soft-bindings benchmark preprint `X1` (Kazempourradi et al., arXiv:2610.04151v1 — an unreplicated vendor preprint by Original Pictures Technologies) and `X3` (Souček et al., *Pixel Seal*, arXiv:2512.16874v1) changed the plan in four concrete ways ([research/lanes/10-evidence-review.md](https://github.com/connorburgess/traceweave-spec/blob/main/research/lanes/10-evidence-review.md#after-the-report-audit), [research/lanes/10-report-audit.md](https://github.com/connorburgess/traceweave-spec/blob/main/research/lanes/10-report-audit.md)):
 
 1. **Natural-image fingerprint failures are already documented in `X1`:** PDQ gave **267 false bindings in 26,820 never-registered queries (1.00% per query)** against a 98,985-item product registry; both PDQ and ISCC scored **0% Recall@1** on 70%-side crops and screenshot templates; PDQ scored **0%** on 15° rotation; and both were bit-identical across x86 and arm64 on 200 PNGs. Consequently, Traceweave replaced its 2,000-image `e-img-f-1` proposal with the smaller 200-image contract-and-record check [`e-img-f-2`](/docs/research/image-fingerprint-study).
 2. **Blind BCH decoding is not presence evidence:** `X1` Table 8 showed blind TrustMark BCH decoding yields false positives on **5.9–15.3%** of 85 unmarked sources (e.g. `8/85` for variant Q). Any mark study must therefore use an **expected-payload k-of-n agreement test** over keyed bits rather than blind decode success.

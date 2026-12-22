@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const SPEC_BASE =
-  "https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2";
+  "https://github.com/connorburgess/traceweave-spec/blob/main";
 
 export default function HomePage() {
   const searchIndex = getSearchIndex();
