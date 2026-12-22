@@ -22,6 +22,8 @@ The [Shelf guide](/docs/embedding-and-shelf) explains how to verify a record and
 
 ## The ideas in plain words
 
+See [Shelf terms](#shelf-terms) for signing keys, `keyid`, bundles and UTC.
+
 - **Fingerprint:** a set of short codes worked out from small runs of words or code in a file. Passages that match give the same codes, so they can be compared without sharing the text.
 - **Catalogue:** the private file that stores your fingerprints and where they came from. It holds none of your text, but keep it private: anyone who has it can test guesses against it.
 - **Report:** the result of comparing two catalogues. It lists where they match and gives a plain outcome, such as `match` or `no-match`.
@@ -36,7 +38,7 @@ Traceweave keeps three questions apart, and answers each one on its own ([README
 
 Keeping these questions separate is the central rule of [spec/core.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/core.md). A valid signature shows that a key signed some exact bytes. It does not show how two works relate or who made them.
 
-The rest of this page goes into the technical detail behind each idea, ending with a glossary.
+Technical details follow.
 
 ## Fingerprints versus embedded marks
 
@@ -96,6 +98,8 @@ A report says only what matched. Anything about who made a work, signatures or l
 
 ## Glossary
 
+For keys, bundles, UTC and draft 5, see [Shelf terms](#shelf-terms).
+
 | Term | Definition |
 | --- | --- |
 | **Artifact** | An exact byte sequence identified by its SHA-256 digest and byte length ([spec/core.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/core.md)). |
@@ -108,3 +112,11 @@ A report says only what matched. Anything about who made a work, signatures or l
 | **Region** | A maximal run of seeds on one diagonal whose consecutive reference positions satisfy `p_next − p ≤ mergeGap` ([spec/catalogue-report.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/catalogue-report.md)). |
 | **Suppression catalogue** | An explicit boilerplate catalogue bound by its SHA-256 in the comparison configuration. Any hash appearing in an `ok` entry of that catalogue is marked common and excluded from minimum-evidence counts ([spec/catalogue-report.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/catalogue-report.md)). |
 | **Commitment** | `SHA256(D || R || L || C)` over domain tag `D`, 32-byte private nonce `R`, 64-bit big-endian length `L`, and exact catalogue bytes `C` ([spec/core.md](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/core.md)). |
+
+### Shelf terms
+
+- **Signing key.** Shelf signs the record in your browser with a private key. Anyone with the matching public key can check the signature. Shelf trusts your own signing keys automatically. You choose which other keys to trust.
+- **Key ID and SHA-256.** When Shelf creates a key, it calculates a 64-character code (SHA-256) from the public key. The first 16 characters form a short label called `keyid`. Different keys can share a label. Shelf uses the full code for trust settings.
+- **Registration bundle.** This file contains the signed statement, its signature and the public key. To check the work against the record, you also need the exact bytes of the file or text. Keep your Shelf backup private. It can contain unencrypted private keys and saved text.
+- **UTC.** Shelf uses Coordinated Universal Time (UTC) for the optional “When you made it” field. A date alone means midnight UTC at the start of that day. Add a time and Shelf converts it from your device’s time zone to UTC. Leave both fields blank to make no claim. Shelf cannot verify this date.
+- **Draft 5.** This is the version of the [registration format](https://github.com/connorburgess/traceweave-spec/blob/roadmap-v2/spec/registration-record.md) Shelf writes.
